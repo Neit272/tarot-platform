@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #f8f6f2;
+    --bg-subtle: #f0ebd9;
+    --bg-card: #ffffff;
+    --border-main: #e8e2d5;
+    --border-hover: #d8cfbe;
+    --text-main: #1c1917;
+    --text-muted: #66615c;
+    --text-subtle: #8c867d;
+    --accent: #7c3aed; /* Muted Lavender Purple */
+    --accent-hover: #6d28d9;
+    --accent-subtle: #f3e8ff;
+  }
+
+  .dark {
+    --bg-main: #0c0a0d;
+    --bg-subtle: #161219;
+    --bg-card: #120f16;
+    --border-main: #26202e;
+    --border-hover: #3d334a;
+    --text-main: #f5f2f8;
+    --text-muted: #a49cb0;
+    --text-subtle: #746b80;
+    --accent: #a78bfa; /* Luminous Lavender Purple */
+    --accent-hover: #c4b5fd;
+    --accent-subtle: #2e1065;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* Perspective & 3D Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Minimal Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-main);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

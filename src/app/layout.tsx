@@ -1,0 +1,48 @@
+'use client';
+
+import { Cinzel, Plus_Jakarta_Sans } from 'next/font/google';
+import './globals.css';
+import { useTarotStore } from '@/lib/store/useTarotStore';
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  variable: '--font-cinzel',
+  display: 'swap',
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const theme = useTarotStore((state) => state.theme);
+
+  return (
+    <html 
+      lang="vi" 
+      suppressHydrationWarning 
+      className={`${cinzel.variable} ${jakarta.variable} ${theme}`}
+    >
+      <head>
+        <title>Arcanum Tarot - Lật bài, mở bài.</title>
+        <meta name="description" content="Arcanum Tarot. Lật bài, mở bài." />
+        <link rel="icon" href="/icon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/icon.png" />
+      </head>
+      <body 
+        suppressHydrationWarning 
+        className="relative bg-[var(--bg-main)] text-[var(--text-main)] min-h-screen flex flex-col font-sans antialiased selection:bg-neutral-500/20"
+      >
+        <div className="relative z-10 flex-1 flex flex-col min-h-screen">
+          {children}
+        </div>
+      </body>
+    </html>
+  );
+}
