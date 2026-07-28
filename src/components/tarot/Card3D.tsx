@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { TarotCard } from '@/types/tarot';
 import Image from 'next/image';
+import CardArtSVG from './CardArtSVG';
 
 interface Card3DProps {
   card?: TarotCard;
@@ -32,6 +33,7 @@ export default function Card3D({
 }: Card3DProps) {
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
+  const [imgError, setImgError] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (disabled) return;
@@ -47,6 +49,27 @@ export default function Card3D({
     setRotateY(0);
   };
 
+  // Tối ưu hóa hiệu năng cao cho 78 lá bài úp mặt trong bộ bài xòe quạt
+  if (disabled && !isFlipped) {
+    return (
+      <div className={`flex flex-col items-center select-none ${className}`}>
+        <div
+          className="relative rounded-[6px] shadow-sm border border-[#3a352e] bg-[#141312] overflow-hidden transform-gpu"
+          style={{ width, height }}
+        >
+          <Image
+            src="/card-back.jpg"
+            alt="Tarot Card Back"
+            fill
+            sizes="115px"
+            className="object-cover rounded-[5px]"
+            priority={false}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`flex flex-col items-center select-none ${className}`}>
       {/* Minimal Position Badge */}
@@ -58,7 +81,7 @@ export default function Card3D({
 
       {/* 3D Card Perspective Wrapper */}
       <motion.div
-        className="perspective-1000 cursor-pointer relative"
+        className="perspective-1000 cursor-pointer relative transform-gpu"
         style={{ width, height }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -107,7 +130,7 @@ export default function Card3D({
               transform: 'rotateY(180deg)',
             }}
           >
-            {card && card.imageUrl ? (
+            {card && card.imageUrl && !imgError ? (
               <div className="relative w-full h-full flex items-center justify-center">
                 <Image
                   src={card.imageUrl}
@@ -116,11 +139,14 @@ export default function Card3D({
                   sizes="(max-width: 768px) 122px, 210px"
                   className={`object-contain rounded-[5px] ${isReversed ? 'rotate-180' : ''}`}
                   priority
+                  onError={() => setImgError(true)}
                 />
               </div>
+            ) : card ? (
+              <CardArtSVG card={card} isReversed={isReversed} />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center bg-[var(--bg-subtle)] p-2 text-center">
-                <span className="font-serif text-xs text-[var(--text-main)]">{card?.nameVi}</span>
+                <span className="font-serif text-xs text-[var(--text-main)]">Tarot Card</span>
               </div>
             )}
           </div>

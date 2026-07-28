@@ -1,7 +1,9 @@
 import { TarotCard } from '@/types/tarot';
 
 export const TAROT_CARDS: TarotCard[] = [
-  // Major Arcana (22 cards)
+  // ==========================================
+  // MAJOR ARCANA (22 Cards: 0 - 21)
+  // ==========================================
   {
     id: 'the-fool',
     name: 'The Fool',
@@ -10,9 +12,9 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'air',
     number: 0,
     astrology: 'Thiên Vương Tinh',
-    imageUrl: '/cards/the-fool.png',
+    imageUrl: '/cards/the-fool.jpg',
     keywords: ['Khởi đầu mới', 'Tự do', 'Mạo hiểm', 'Ngây thơ', 'Tiềm năng'],
-    descriptionVi: 'Gã khờ bước đi bên bờ vực thẫm với chiếc gậy nải nhỏ, biểu trưng cho sự khởi đầu hành trình linh hồn với niềm tin ngây thơ.',
+    descriptionVi: 'Gã khờ bước đi bên bờ vực thẫm với niềm tin ngây thơ và tinh thần mạo hiểm.',
     meaningUpright: 'Khởi đầu một hành trình mới tràn đầy niềm tin và cơ hội. Đã đến lúc dũng cảm bước ra khỏi vùng an toàn.',
     meaningReversed: 'Sự liều lĩnh, thiếu cẩn trọng, đưa ra quyết định bốc đồng hoặc e sợ bước tiếp.'
   },
@@ -24,10 +26,10 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'air',
     number: 1,
     astrology: 'Thủy Tinh',
-    imageUrl: '/cards/the-magician.png',
+    imageUrl: '/cards/the-magician.jpg',
     keywords: ['Ý chí', 'Tập trung', 'Hiện thực hóa', 'Kỹ năng', 'Sáng tạo'],
-    descriptionVi: 'Nhà ảo thuật đứng trước bàn chứa đủ 4 biểu tượng nguyên tố, tay chỉ lên trời tay chỉ xuống đất kết nối năng lượng vũ trụ.',
-    meaningUpright: 'Bạn nắm giữ đầy đủ tài nguyên và khả năng để hiện thực hóa mục tiêu. Hãy tập trung ý chí và hành động.',
+    descriptionVi: 'Nhà ảo thuật kết nối năng lượng thiên địa để hiện thực hóa ước mơ.',
+    meaningUpright: 'Bạn nắm giữ đầy đủ tài nguyên và khả năng để hiện thực hóa mục tiêu. Hãy tập trung ý chí.',
     meaningReversed: 'Tiềm năng chưa được khai phá, thao túng, tài năng bị lãng phí hoặc thiếu định hướng.'
   },
   {
@@ -38,11 +40,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'water',
     number: 2,
     astrology: 'Mặt Trăng',
-    imageUrl: '/cards/the-high-priestess.png',
+    imageUrl: '/cards/the-high-priestess.jpg',
     keywords: ['Trực giác', 'Bí ẩn', 'Tiềm thức', 'Tri thức ngầm', 'Sự tĩnh lặng'],
-    descriptionVi: 'Nữ tư tế ngồi giữa hai cột trụ đen trắng B và J, nắm giữ cuộn bí thư TORA đại diện cho trực giác sâu thẫm.',
-    meaningUpright: 'Hãy lắng nghe tiếng nói nội tâm và trực giác. Sự thật và lời giải nằm ở chiều sâu tâm thức của bạn.',
-    meaningReversed: 'Xa rời trực giác, giữ bí mật không lành mạnh, phớt lờ tín hiệu nội tâm hoặc bề nổi hời hợt.'
+    descriptionVi: 'Nữ tư tế đại diện cho chiều sâu trực giác và những sự thật huyền bí ẩn giấu.',
+    meaningUpright: 'Hãy lắng nghe tiếng nói nội tâm và trực giác. Sự thật nằm ở chiều sâu tâm thức.',
+    meaningReversed: 'Xa rời trực giác, giữ bí mật không lành mạnh, phớt lờ tín hiệu nội tâm.'
   },
   {
     id: 'the-empress',
@@ -52,11 +54,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'earth',
     number: 3,
     astrology: 'Kim Tinh',
-    imageUrl: '/cards/the-empress.png',
+    imageUrl: '/cards/the-empress.jpg',
     keywords: ['Trù phú', 'Tình mẫu tử', 'Sáng tạo', 'Tự nhiên', 'Nuôi dưỡng'],
-    descriptionVi: 'Hoàng hậu ngồi trên ngai vàng êm ái giữa cánh đồng lúa mì trù phú, biểu trưng cho sự sinh sôi và vẻ đẹp.',
-    meaningUpright: 'Giai đoạn trù phú, sinh sôi và phát triển vượt bậc. Hãy chăm sóc bản thân và yêu thương thiên nhiên.',
-    meaningReversed: 'Bị tắc nghẽn sáng tạo, lệ thuộc cảm xúc, lãng phí tài nguyên hoặc bỏ mặc bản thân.'
+    descriptionVi: 'Hoàng hậu ngự giữa cánh đồng lúa mì trù phú, biểu trưng cho sự sinh sôi và vẻ đẹp.',
+    meaningUpright: 'Giai đoạn trù phú, sinh sôi và phát triển vượt bậc. Hãy chăm sóc bản thân.',
+    meaningReversed: 'Bị tắc nghẽn sáng tạo, lệ thuộc cảm xúc, lãng phí tài nguyên.'
   },
   {
     id: 'the-emperor',
@@ -66,10 +68,10 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'fire',
     number: 4,
     astrology: 'Bạch Dương',
-    imageUrl: '/cards/the-emperor.png',
+    imageUrl: '/cards/the-emperor.jpg',
     keywords: ['Quyền lực', 'Kỷ luật', 'Cấu trúc', 'Bảo hộ', 'Lãnh đạo'],
-    descriptionVi: 'Hoàng đế ngồi vững chãi trên ngai đá chạm hình đầu cừu, tay cầm quyền bậy đại diện cho trật tự và kỷ luật.',
-    meaningUpright: 'Cần thiết lập trật tự, kỷ luật và mục tiêu rõ ràng. Hãy thể hiện tinh thần lãnh đạo và trách nhiệm.',
+    descriptionVi: 'Hoàng đế ngồi vững chãi đại diện cho trật tự, kỷ luật và nền tảng vững chắc.',
+    meaningUpright: 'Cần thiết lập trật tự, kỷ luật và mục tiêu rõ ràng. Hãy thể hiện tinh thần trách nhiệm.',
     meaningReversed: 'Sự độc đoán, lạm quyền, thiếu kỷ luật hoặc cứng nhắc không cần thiết.'
   },
   {
@@ -80,11 +82,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'earth',
     number: 5,
     astrology: 'Kim Ngưu',
-    imageUrl: '/cards/the-hierophant.png',
+    imageUrl: '/cards/the-hierophant.jpg',
     keywords: ['Truyền thống', 'Niềm tin', 'Giáo dục', 'Quy chuẩn', 'Định hướng'],
-    descriptionVi: 'Đại tư tế ban phúc cho hai tín đồ, biểu trưng cho kiến thức truyền thống và hệ thống niềm tin tâm linh.',
-    meaningUpright: 'Tìm kiếm lời khuyên từ bậc thầy, tuân thủ các quy tắc cốt lõi hoặc tham gia vào tổ chức học thuật.',
-    meaningReversed: 'Thách thức quy chuẩn cũ, tư duy đột phá, niềm tin bị rạn nứt hoặc nổi loạn.'
+    descriptionVi: 'Đại tư tế truyền dạy tri thức và giá trị đạo đức truyền thống cho môn đồ.',
+    meaningUpright: 'Tìm kiếm lời khuyên từ bậc thầy, tuân thủ các quy tắc cốt lõi.',
+    meaningReversed: 'Thách thức quy chuẩn cũ, tư duy đột phá, niềm tin bị rạn nứt.'
   },
   {
     id: 'the-lovers',
@@ -94,11 +96,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'air',
     number: 6,
     astrology: 'Song Tử',
-    imageUrl: '/cards/the-lovers.png',
+    imageUrl: '/cards/the-lovers.jpg',
     keywords: ['Tình yêu', 'Hòa hợp', 'Lựa chọn', 'Giá trị cốt lõi', 'Gắn kết'],
-    descriptionVi: 'Hình ảnh Adam và Eva dưới sự bảo hộ của thiên thần Raphael, thể hiện sự kết nối linh hồn và lựa chọn quan trọng.',
-    meaningUpright: 'Tình yêu sâu sắc, sự gắn kết hòa hợp và lựa chọn phù hợp với giá trị đạo đức cá nhân.',
-    meaningReversed: 'Mất cân bằng trong mối quan hệ, xung đột giá trị sống, đưa ra lựa chọn sai lầm.'
+    descriptionVi: 'Hình ảnh hai linh hồn gắn kết dưới sự bảo hộ của thiên thần.',
+    meaningUpright: 'Tình yêu sâu sắc, sự gắn kết hòa hợp và lựa chọn phù hợp với giá trị cá nhân.',
+    meaningReversed: 'Mất cân bằng trong mối quan hệ, xung đột giá trị sống, lựa chọn sai lầm.'
   },
   {
     id: 'the-chariot',
@@ -108,10 +110,10 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'water',
     number: 7,
     astrology: 'Cự Giải',
-    imageUrl: '/cards/the-chariot.png',
+    imageUrl: '/cards/the-chariot.jpg',
     keywords: ['Quyết tâm', 'Chiến thắng', 'Tự kiểm soát', 'Vượt qua', 'Tập trung'],
-    descriptionVi: 'Chiến sĩ điều khiển cỗ xe kéo bởi hai nhân sư đen và trắng bằng ý chí sắt đá mà không cần dây cương.',
-    meaningUpright: 'Chiến thắng và tiến lên nhờ quyết tâm cao độ và sự làm chủ cảm xúc cá nhân.',
+    descriptionVi: 'Chiến sĩ điều khiển cỗ xe vượt qua thử thách bằng ý chí sắt đá.',
+    meaningUpright: 'Chiến thắng và tiến lên nhờ quyết tâm cao độ và sự làm chủ cảm xúc.',
     meaningReversed: 'Mất kiểm soát, thiếu hướng đi, bế tắc hoặc áp đảo bởi ngoại cảnh.'
   },
   {
@@ -122,10 +124,10 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'fire',
     number: 8,
     astrology: 'Sư Tử',
-    imageUrl: '/cards/strength.png',
+    imageUrl: '/cards/strength.jpg',
     keywords: ['Dịu dàng', 'Dũng cảm', 'Kiên nhẫn', 'Làm chủ bản ngã', 'Bao dung'],
-    descriptionVi: 'Người phụ nữ dịu dàng thuần hóa sư tử hung dữ bằng sự bao dung và tình yêu vô điều kiện.',
-    meaningUpright: 'Sức mạnh nội tâm dũng cảm nhưng dịu dàng. Hãy kiên nhẫn và thuần hóa bản ngã bằng sự bao dung.',
+    descriptionVi: 'Người phụ nữ dịu dàng thuần hóa sư tử hung dữ bằng tình yêu và bao dung.',
+    meaningUpright: 'Sức mạnh nội tâm dũng cảm nhưng dịu dàng. Hãy thuần hóa bản ngã bằng kiên nhẫn.',
     meaningReversed: 'Nghi ngờ bản thân, yếu đuối, bốc đồng hoặc suy giảm niềm tin.'
   },
   {
@@ -136,11 +138,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'earth',
     number: 9,
     astrology: 'Xử Nữ',
-    imageUrl: '/cards/the-hermit.png',
+    imageUrl: '/cards/the-hermit.jpg',
     keywords: ['Chiêm nghiệm', 'Tĩnh lặng', 'Tìm kiếm sự thật', 'Hướng nội', 'Bảo chiếu'],
-    descriptionVi: 'Vị ẩn sĩ già đứng trên đỉnh núi tuyết cầm ngọn đèn rọi sáng con đường chiêm nghiệm tri thức.',
-    meaningUpright: 'Giai đoạn quay vào bên trong để chiêm nghiệm, tìm hiểu bản thân và sạc lại năng lượng.',
-    meaningReversed: 'Cô lập quá mức, cô đơn tiêu cực, rút lui khỏi xã hội hoặc phớt lờ lời khuyên.'
+    descriptionVi: 'Ẩn sĩ già rọi ngọn đèn tri thức trên đỉnh núi cao tĩnh lặng.',
+    meaningUpright: 'Giai đoạn quay vào bên trong để chiêm nghiệm và tìm lại bản ngã.',
+    meaningReversed: 'Cô lập quá mức, cô đơn tiêu cực, rút lui khỏi xã hội vô ích.'
   },
   {
     id: 'wheel-of-fortune',
@@ -150,10 +152,10 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'fire',
     number: 10,
     astrology: 'Mộc Tinh',
-    imageUrl: '/cards/wheel-of-fortune.png',
+    imageUrl: '/cards/wheel-of-fortune.jpg',
     keywords: ['Vận may', 'Thay đổi', 'Chu kỳ', 'Số phận', 'Điểm ngoặt'],
-    descriptionVi: 'Vòng quay số phận mang theo các ký tự huyền bí và sinh vật thần thoại xoay chuyển liên tục.',
-    meaningUpright: 'Điểm ngoặt tích cực của số phận. Hãy đón nhận sự thay đổi và nắm bắt cơ hội tốt lành.',
+    descriptionVi: 'Vòng quay số phận xoay chuyển mang theo những thay đổi bất ngờ.',
+    meaningUpright: 'Điểm ngoặt tích cực của số phận. Hãy đón nhận sự thay đổi.',
     meaningReversed: 'Vận xui tạm thời, kháng cự sự thay đổi, cảm giác mất kiểm soát.'
   },
   {
@@ -164,10 +166,10 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'air',
     number: 11,
     astrology: 'Thiên Bình',
-    imageUrl: '/cards/justice.png',
+    imageUrl: '/cards/justice.jpg',
     keywords: ['Công bằng', 'Sự thật', 'Nhân quả', 'Trách nhiệm', 'Quyết định'],
-    descriptionVi: 'Thần công lý tay cầm thanh bảo kiếm hướng lên trời và tay cầm chiếc cân thể hiện sự phân minh.',
-    meaningUpright: 'Sự thật và công lý sẽ được thực thi. Hãy chịu trách nhiệm về các quyết định của bạn.',
+    descriptionVi: 'Thần công lý cầm thanh bảo kiếm và chiếc cân phân minh.',
+    meaningUpright: 'Sự thật và công lý sẽ được thực thi. Hãy chịu trách nhiệm về quyết định.',
     meaningReversed: 'Bất công, trốn tránh trách nhiệm, thiên vị hoặc quyết định sai lệch.'
   },
   {
@@ -178,10 +180,10 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'water',
     number: 12,
     astrology: 'Hải Vương Tinh',
-    imageUrl: '/cards/the-hanged-man.png',
+    imageUrl: '/cards/the-hanged-man.jpg',
     keywords: ['Góc nhìn mới', 'Buông bỏ', 'Tạm dừng', 'Hy sinh', 'Ngộ ra'],
-    descriptionVi: 'Chàng trai treo ngược mình trên cây gỗ chữ T với vòng hào quang quanh đầu, thể hiện sự bình thản ngộ ra tri thức.',
-    meaningUpright: 'Đã đến lúc tạm dừng để thay đổi góc nhìn. Sự buông bỏ ngắn hạn sẽ mang lại giác ngộ lớn.',
+    descriptionVi: 'Chàng trai bình thản treo ngược trên cây gỗ thể hiện sự giác ngộ.',
+    meaningUpright: 'Đã đến lúc tạm dừng để thay đổi góc nhìn. Sự buông bỏ đem lại giác ngộ.',
     meaningReversed: 'Trì hoãn vô ích, hy sinh không đáng, kháng cự thay đổi góc nhìn.'
   },
   {
@@ -192,24 +194,24 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'water',
     number: 13,
     astrology: 'Bọ Cạp',
-    imageUrl: '/cards/death.png',
+    imageUrl: '/cards/death.jpg',
     keywords: ['Kết thúc', 'Tái sinh', 'Lột xác', 'Chuyển hóa', 'Mới mẻ'],
-    descriptionVi: 'Kỵ sĩ áo giáp đen cưỡi ngựa trắng mang cờ hoa hồng, báo hiệu chu kỳ cũ khép lại để bình minh mới mở ra.',
-    meaningUpright: 'Sự kết thúc tự nhiên của một giai đoạn để nhường chỗ cho sự tái sinh hoàn toàn mới.',
-    meaningReversed: 'Sợ hãi thay đổi, bấu vấp quá khứ, kháng cự sự lột xác tự nhiên.'
+    descriptionVi: 'Kỵ sĩ áo giáp đen báo hiệu chu kỳ cũ khép lại để bình minh mới mở ra.',
+    meaningUpright: 'Sự kết thúc tự nhiên của một giai đoạn để nhường chỗ cho tái sinh.',
+    meaningReversed: 'Sợ hãi thay đổi, bấu vấp quá khứ, kháng cự sự lột xác.'
   },
   {
     id: 'temperance',
     name: 'Temperance',
-    nameVi: 'Tiết Độ (XIV)',
+    nameVi: 'Chừng Mực (XIV)',
     arcana: 'major',
     element: 'fire',
     number: 14,
     astrology: 'Nhân Mã',
-    imageUrl: '/cards/temperance.png',
-    keywords: ['Cân bằng', 'Dung hòa', 'Kiên nhẫn', 'Nghệ thuật sống', 'Thanh thản'],
-    descriptionVi: 'Thiên thần rót nước qua lại giữa hai chiếc cốc vàng, đại diện cho sự dung hòa hoàn hảo.',
-    meaningUpright: 'Giữ sự cân bằng, kiên nhẫn và dung hòa các mặt đối lập để tạo nên sự hài hòa.',
+    imageUrl: '/cards/temperance.jpg',
+    keywords: ['Cân bằng', 'Dung hòa', 'Kiên nhẫn', 'Hòa hợp', 'Hối cải'],
+    descriptionVi: 'Thiên thần rót nước giữa hai chiếc bình thể hiện sự hòa hợp và chừng mực.',
+    meaningUpright: 'Sự cân bằng nội tâm, dung hòa các mặt đối lập và kiên nhẫn.',
     meaningReversed: 'Mất cân bằng, cực đoan, thiếu kiên nhẫn hoặc xung đột nội tâm.'
   },
   {
@@ -220,11 +222,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'earth',
     number: 15,
     astrology: 'Ma Kết',
-    imageUrl: '/cards/the-devil.png',
-    keywords: ['Ràng buộc', 'Nghiện ngập', 'Vật chất', 'Bản năng', 'Ảo tưởng'],
-    descriptionVi: 'Con quỷ Baphomet ngồi trên bệ đá với hai người bị xích lỏng quanh cổ, thể hiện sự tự ràng buộc vào ham muốn.',
-    meaningUpright: 'Nhận diện những thói quen xấu, sự lệ thuộc vật chất hoặc trói buộc tư duy.',
-    meaningReversed: 'Thoát khỏi xiềng xích, tự do tư duy, vượt qua thói quen tiêu cực.'
+    imageUrl: '/cards/the-devil.jpg',
+    keywords: ['Ràng buộc', 'Cám dỗ', 'Ảo tưởng', 'Nghiện ngập', 'Giải phóng'],
+    descriptionVi: 'Hai con người bị xích chóp lỏng lẻo chân ngai ác quỷ.',
+    meaningUpright: 'Nhận diện những xiềng xích ảo tưởng, thói quen tiêu cực và giải phóng bản thân.',
+    meaningReversed: 'Khai mở sự tự do, phá vỡ xiềng xích, vượt qua cám dỗ.'
   },
   {
     id: 'the-tower',
@@ -234,11 +236,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'fire',
     number: 16,
     astrology: 'Hỏa Tinh',
-    imageUrl: '/cards/the-tower.png',
-    keywords: ['Sụp đổ', 'Bất ngờ', 'Tỉnh thức', 'Phá vỡ cấu trúc', 'Sự thật'],
-    descriptionVi: 'Sét đánh trúng đỉnh tháp vương miện làm bùng cháy và sụp đổ nền móng ảo tưởng.',
-    meaningUpright: 'Sự thay đổi đột ngột làm sụp đổ những giả tạo để xây dựng lại trên nền tảng sự thật.',
-    meaningReversed: 'Né tránh thảm họa, hoãn lại điều tất yếu, lo sợ sụp đổ.'
+    imageUrl: '/cards/the-tower.jpg',
+    keywords: ['Sụp đổ', 'Sự thật phơi bày', 'Điểm ngoặt', 'Tỉnh thức', 'Tái thiết'],
+    descriptionVi: 'Tia sét đánh sập tòa tháp kiên cố, sụp đổ các nền tảng giả tạo.',
+    meaningUpright: 'Sự sụp đổ của nền tảng cũ giải phóng bạn khỏi sự thật giả tạo.',
+    meaningReversed: 'Tránh né tai họa, trì hoãn sự sụp đổ tất yếu, sợ hãi biến động.'
   },
   {
     id: 'the-star',
@@ -248,11 +250,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'air',
     number: 17,
     astrology: 'Bảo Bình',
-    imageUrl: '/cards/the-star.png',
-    keywords: ['Hy vọng', 'Cảm hứng', 'Chữa lành', 'Định hướng', 'Chân thành'],
-    descriptionVi: 'Người thiếu nữ tưới nước lên mặt đất và dòng sông dưới bầu trời đêm có 8 ngôi sao lấp lánh.',
-    meaningUpright: 'Hy vọng tràn đầy, sự chữa lành tâm hồn và nguồn cảm hứng sáng tạo dồi dào.',
-    meaningReversed: 'Mất niềm tin, tuyệt vọng tạm thời, hoài nghi bản thân.'
+    imageUrl: '/cards/the-star.jpg',
+    keywords: ['Hy vọng', 'Chữa lành', 'Cảm hứng', 'Niềm tin', 'Bình yên'],
+    descriptionVi: 'Thiếu nữ tưới nước nguồn tri thức dưới bầu trời rực sáng các ngôi sao.',
+    meaningUpright: 'Hy vọng tươi sáng, chữa lành tâm hồn và niềm tin mãnh liệt vào tương lai.',
+    meaningReversed: 'Mất niềm tin, tuyệt vọng tạm thời, thiếu cảm hứng.'
   },
   {
     id: 'the-moon',
@@ -262,11 +264,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'water',
     number: 18,
     astrology: 'Song Ngư',
-    imageUrl: '/cards/the-moon.png',
-    keywords: ['Ảo ảnh', 'Nghi ngờ', 'Nỗi sợ ngầm', 'Giấc mơ', 'Bất an'],
-    descriptionVi: 'Mặt trăng chiếu sáng con đường giữa hai ngọn tháp nơi con chó và chó sói hú dưới đêm mờ sương.',
-    meaningUpright: 'Cẩn trọng với những ảo ảnh, sự mơ hồ hoặc nỗi sợ tiềm thức chưa lộ diện.',
-    meaningReversed: 'Bức màn bí mật được vén lên, vượt qua sự hoảng loạn, làm sáng tỏ sự thật.'
+    imageUrl: '/cards/the-moon.jpg',
+    keywords: ['Ảo tưởng', 'Sợ hãi', 'Trực giác', 'Góc khuất', 'Mơ hồ'],
+    descriptionVi: 'Mặt trăng chiếu rọi con đường mờ ảo giữa hai tháp cổ và hồ nước.',
+    meaningUpright: 'Vượt qua nỗi sợ hãi mơ hồ và những ảo tưởng do tâm trí tạo ra.',
+    meaningReversed: 'Sự thật hé lộ, vượt qua hoang mang, xua tan hoài nghi.'
   },
   {
     id: 'the-sun',
@@ -276,11 +278,11 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'fire',
     number: 19,
     astrology: 'Mặt Trời',
-    imageUrl: '/cards/the-sun.png',
-    keywords: ['Rạng rỡ', 'Thành công', 'Vui sống', 'Năng lượng', 'Chân thật'],
-    descriptionVi: 'Đứa trẻ ngây thơ cưỡi ngựa trắng dưới ánh mặt trời rực rỡ và cánh đồng hoa hướng dương.',
-    meaningUpright: 'Thành công rực rỡ, niềm vui thuần khiết và năng lượng sống dồi dào tràn ngập.',
-    meaningReversed: 'Thiếu lạc quan tạm thời, u mờ ngắn hạn nhưng vẫn hướng về ánh sáng.'
+    imageUrl: '/cards/the-sun.jpg',
+    keywords: ['Rạng rỡ', 'Hạnh phúc', 'Thành công', 'Rõ ràng', 'Năng lượng'],
+    descriptionVi: 'Đứa trẻ cưỡi ngựa trắng dưới ánh mặt trời rạng rỡ tỏa sức sống.',
+    meaningUpright: 'Hạnh phúc ngập tràn, thành công rực rỡ và sự làm chủ năng lượng.',
+    meaningReversed: 'U sầu tạm thời, thiếu nhiệt huyết, thành công bị trì hoãn.'
   },
   {
     id: 'judgement',
@@ -289,12 +291,12 @@ export const TAROT_CARDS: TarotCard[] = [
     arcana: 'major',
     element: 'fire',
     number: 20,
-    astrology: 'Hỏa Tinh',
-    imageUrl: '/cards/judgement.png',
-    keywords: ['Tỉnh thức', 'Tiếng gọi', 'Đánh giá', 'Thức tỉnh linh hồn', 'Quyết định lớn'],
-    descriptionVi: 'Thiên thần Gabriel thổi tù và gọi các linh hồn trỗi dậy từ lòng đất trong sự tỉnh thức.',
-    meaningUpright: 'Lắng nghe tiếng gọi nội tâm sâu sắc, đánh giá lại cuộc sống và bước lên tầng thứ mới.',
-    meaningReversed: 'Nghi ngờ bản thân, trốn tránh lời thức tỉnh, dằn dỗi quá khứ.'
+    astrology: 'Diêm Vương Tinh',
+    imageUrl: '/cards/judgement.jpg',
+    keywords: ['Tỉnh thức', 'Tiếng gọi', 'Tái sinh', 'Đánh giá', 'Tha thứ'],
+    descriptionVi: 'Tiếng tù và thiên thần thức tỉnh các linh hồn bước vào cuộc sống mới.',
+    meaningUpright: 'Tiếng gọi tỉnh thức tâm hồn. Hãy tha thứ quá khứ và bước tiếp.',
+    meaningReversed: 'Nghi ngờ bản thân, chỉ trích gay gắt, phớt lờ tiếng gọi nội tâm.'
   },
   {
     id: 'the-world',
@@ -304,154 +306,84 @@ export const TAROT_CARDS: TarotCard[] = [
     element: 'earth',
     number: 21,
     astrology: 'Thổ Tinh',
-    imageUrl: '/cards/the-world.png',
-    keywords: ['Hoàn thành', 'Trọn vẹn', 'Thành tựu', 'Hội nhập', 'Tự do'],
-    descriptionVi: 'Vũ công nhảy múa trong vòng nguyệt quế giữa 4 linh vật biểu trưng cho sự trọn vẹn của vũ trụ.',
-    meaningUpright: 'Khép lại một chu kỳ lớn đầy thành tựu và mở ra sự tự do trọn vẹn.',
-    meaningReversed: 'Thiếu mảnh ghép cuối cùng, trì hoãn hoàn thành, chưa sẵn sàng khép lại.'
+    imageUrl: '/cards/the-world.jpg',
+    keywords: ['Hoàn thành', 'Trọn vẹn', 'Hành trình mới', 'Thành tựu', 'Hợp nhất'],
+    descriptionVi: 'Thiếu nữ múa trong vòng nguyệt quế tròn đầy biểu trưng cho sự trọn vẹn.',
+    meaningUpright: 'Hoàn thành trọn vẹn một hành trình lớn. Hãy tự hào về thành tựu đạt được.',
+    meaningReversed: 'Chưa hoàn thành, thiếu mảnh ghép cuối, trì hoãn chặng cuối.'
   },
 
-  // Minor Arcana
-  {
-    id: 'ace-of-wands',
-    name: 'Ace of Wands',
-    nameVi: 'Ách Gậy',
-    arcana: 'minor',
-    suit: 'wands',
-    element: 'fire',
-    number: 1,
-    imageUrl: '/cards/ace-of-wands.png',
-    keywords: ['Ngọn lửa đam mê', 'Cơ hội mới', 'Năng lượng sáng tạo', 'Cảm hứng'],
-    descriptionVi: 'Bàn tay từ mây nắm chặt chiếc gậy đơm hoa lá tràn đầy sức sống.',
-    meaningUpright: 'Bùng nổ cảm hứng sáng tạo và đam mê mới. Bắt đầu dự án tràn đầy quyết tâm.',
-    meaningReversed: 'Thiếu động lực, trì hoãn khởi động, cạn kệt ý tưởng.'
-  },
-  {
-    id: 'three-of-wands',
-    name: 'Three of Wands',
-    nameVi: 'Ba Gậy',
-    arcana: 'minor',
-    suit: 'wands',
-    element: 'fire',
-    number: 3,
-    imageUrl: '/cards/three-of-wands.png',
-    keywords: ['Tầm nhìn xa', 'Mở rộng', 'Chờ đợi kết quả', 'Cơ hội tiến xa'],
-    descriptionVi: 'Người đàn ông đứng trên vách đá nhìn ra biển rộng theo dõi những con thuyền ra khơi.',
-    meaningUpright: 'Kế hoạch phát triển thuận lợi, tầm nhìn mở rộng ra thế giới bên ngoài.',
-    meaningReversed: 'Trì hoãn kế hoạch, tầm nhìn hạn hẹp, bất ngờ bất lợi từ bên ngoài.'
-  },
-  {
-    id: 'ten-of-wands',
-    name: 'Ten of Wands',
-    nameVi: 'Mười Gậy',
-    arcana: 'minor',
-    suit: 'wands',
-    element: 'fire',
-    number: 10,
-    imageUrl: '/cards/ten-of-wands.png',
-    keywords: ['Gánh nặng', 'Kiệt sức', 'Trách nhiệm cao', 'Gần đích'],
-    descriptionVi: 'Người đàn ông ôm 10 chiếc gậy nặng nề còng lưng bước về phía thành phố.',
-    meaningUpright: 'Gánh vác quá nhiều trách nhiệm. Cần buông bớt để không bị kiệt sức.',
-    meaningReversed: 'Buông bỏ gánh nặng, chia sẻ trách nhiệm, giải tỏa áp lực.'
-  },
-  {
-    id: 'ace-of-cups',
-    name: 'Ace of Cups',
-    nameVi: 'Ách Cốc',
-    arcana: 'minor',
-    suit: 'cups',
-    element: 'water',
-    number: 1,
-    imageUrl: '/cards/ace-of-cups.png',
-    keywords: ['Tình yêu đong đầy', 'Trực giác', 'Chữa lành', 'Cảm xúc mới'],
-    descriptionVi: 'Chiếc cốc thánh trào dâng 5 dòng nước cảm xúc và chim câu mang bánh thánh.',
-    meaningUpright: 'Trái mở rộng đón nhận tình yêu, sự chữa lành và trực giác nhạy bén.',
-    meaningReversed: 'Cảm xúc bị dồn nén, bất an, tổn thương tình cảm.'
-  },
-  {
-    id: 'three-of-cups',
-    name: 'Three of Cups',
-    nameVi: 'Ba Cốc',
-    arcana: 'minor',
-    suit: 'cups',
-    element: 'water',
-    number: 3,
-    imageUrl: '/cards/three-of-cups.png',
-    keywords: ['Ăn mừng', 'Tình bạn', 'Cộng đồng', 'Niềm vui chia sẻ'],
-    descriptionVi: 'Ba thiếu nữ nâng cốc chúc mừng trong điệu nhảy của tình bạn và vụ mùa bội thu.',
-    meaningUpright: 'Thời điểm ăn mừng chiến thắng cùng bạn bè và cộng đồng gắn kết.',
-    meaningReversed: 'Xung đột nhóm, xa cách bạn bè, tiệc tùng quá đà.'
-  },
-  {
-    id: 'ten-of-cups',
-    name: 'Ten of Cups',
-    nameVi: 'Mười Cốc',
-    arcana: 'minor',
-    suit: 'cups',
-    element: 'water',
-    number: 10,
-    imageUrl: '/cards/ten-of-cups.png',
-    keywords: ['Hạnh phúc trọn vẹn', 'Mái ấm', 'Hòa hợp', 'Viên mãn'],
-    descriptionVi: 'Gia đình hạnh phúc cùng hai đứa trẻ nhảy múa dưới dải cầu vồng 10 chiếc cốc.',
-    meaningUpright: 'Hạnh phúc gia đình và sự hòa hợp tình cảm viên mãn.',
-    meaningReversed: 'Mất hòa khí gia đình, kỳ vọng không thực tế.'
-  },
-  {
-    id: 'ace-of-swords',
-    name: 'Ace of Swords',
-    nameVi: 'Ách Kiếm',
-    arcana: 'minor',
-    suit: 'swords',
-    element: 'air',
-    number: 1,
-    imageUrl: '/cards/ace-of-swords.png',
-    keywords: ['Sự thật sắc bén', 'Đột phá tư duy', 'Rõ ràng', 'Chiến thắng trí tuệ'],
-    descriptionVi: 'Thanh bảo kiếm xuyên qua vương miện và nhành ô liu thể hiện sự làm chủ tư duy.',
-    meaningUpright: 'Nhận thức sáng tỏ, tư duy đột phá và đưa ra quyết định quyết đoán.',
-    meaningReversed: 'Tư duy hỗn loạn, hiểu lầm, sử dụng lời nói sát thương.'
-  },
-  {
-    id: 'six-of-swords',
-    name: 'Six of Swords',
-    nameVi: 'Sáu Kiếm',
-    arcana: 'minor',
-    suit: 'swords',
-    element: 'air',
-    number: 6,
-    imageUrl: '/cards/six-of-swords.png',
-    keywords: ['Rời xa giông bão', 'Chuyển gạt nỗi đau', 'Tìm lại bình yên', 'Hành trình mới'],
-    descriptionVi: 'Người chèo thuyền đưa mẹ con sang vùng nước bình yên rời xa vùng nước sóng gió.',
-    meaningUpright: 'Vượt qua giai đoạn khó khăn để hướng tới vùng đất bình yên hơn.',
-    meaningReversed: 'Níu kéo quá khứ đau thương, chuyến đi gặp trở ngại.'
-  },
-  {
-    id: 'ace-of-pentacles',
-    name: 'Ace of Pentacles',
-    nameVi: 'Ách Tiền',
-    arcana: 'minor',
-    suit: 'pentacles',
-    element: 'earth',
-    number: 1,
-    imageUrl: '/cards/ace-of-pentacles.png',
-    keywords: ['Cơ hội tài chính', 'Thực tế vững chắc', 'Sự khởi đầu thịnh vượng'],
-    descriptionVi: 'Bàn tay mây nâng đồng tiền vàng trên khu vườn hoa hồng nở rộ.',
-    meaningUpright: 'Cơ hội tài chính thực tế và nền tảng sự nghiệp vững chắc.',
-    meaningReversed: 'Tài chính thất thoát, cơ hội bỏ lỡ, tính toán sai lầm.'
-  },
-  {
-    id: 'ten-of-pentacles',
-    name: 'Ten of Pentacles',
-    nameVi: 'Mười Tiền',
-    arcana: 'minor',
-    suit: 'pentacles',
-    element: 'earth',
-    number: 10,
-    imageUrl: '/cards/ten-of-pentacles.png',
-    keywords: ['Gia sản vững bền', 'Thịnh vượng lâu dài', 'Di sản', 'An tâm vật chất'],
-    descriptionVi: 'Ba thế hệ gia đình cùng những chú chó trung thành trước dinh cơ vững chãi.',
-    meaningUpright: 'Sự an toàn tài chính lâu dài, di sản và thành tựu vững bền.',
-    meaningReversed: 'Tranh chấp tài sản, bất an tài chính, rủi ro đầu tư.'
-  }
+  // ==========================================
+  // MINOR ARCANA: SUIT OF WANDS (14 Cards)
+  // ==========================================
+  { id: 'ace-of-wands', name: 'Ace of Wands', nameVi: 'Ách Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 1, imageUrl: '/cards/ace-of-wands.jpg', keywords: ['Cảm hứng', 'Đam mê', 'Khởi đầu mới'], meaningUpright: 'Nguồn năng lượng đam mê và cảm hứng khởi đầu mới.', meaningReversed: 'Thiếu động lực, trì hoãn đam mê.' },
+  { id: 'two-of-wands', name: 'Two of Wands', nameVi: 'Hai Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 2, imageUrl: '/cards/two-of-wands.jpg', keywords: ['Lập kế hoạch', 'Tầm nhìn', 'Quyết định'], meaningUpright: 'Tầm nhìn xa và kế hoạch mở rộng vươn ra thế giới.', meaningReversed: 'E sợ rủi ro, kế hoạch thiếu thực tế.' },
+  { id: 'three-of-wands', name: 'Three of Wands', nameVi: 'Ba Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 3, imageUrl: '/cards/three-of-wands.jpg', keywords: ['Tự tin', 'Mở rộng', 'Chờ đợi quả ngọt'], meaningUpright: 'Tự tin bước ra biển lớn và gặt hái kết quả.', meaningReversed: 'Trở ngại vận tải, kỳ vọng quá cao.' },
+  { id: 'four-of-wands', name: 'Four of Wands', nameVi: 'Bốn Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 4, imageUrl: '/cards/four-of-wands.jpg', keywords: ['Ăn mừng', 'Hòa hợp', 'Nền tảng vững'], meaningUpright: 'Hòa hợp gia đình, ăn mừng thành công.', meaningReversed: 'Xung đột gia đình, hủy bỏ buổi lễ.' },
+  { id: 'five-of-wands', name: 'Five of Wands', nameVi: 'Năm Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 5, imageUrl: '/cards/five-of-wands.jpg', keywords: ['Cạnh tranh', 'Xung đột', 'Thử thách'], meaningUpright: 'Sự cạnh tranh lành mạnh để rèn luyện kỹ năng.', meaningReversed: 'Né tránh tranh luận, mâu thuẫn tiêu cực.' },
+  { id: 'six-of-wands', name: 'Six of Wands', nameVi: 'Sáu Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 6, imageUrl: '/cards/six-of-wands.jpg', keywords: ['Vinh quang', 'Công nhận', 'Chiến thắng'], meaningUpright: 'Được công nhận thành tựu và vinh quang.', meaningReversed: 'Kiêu ngạo, kiêu hãnh tổn thương.' },
+  { id: 'seven-of-wands', name: 'Seven of Wands', nameVi: 'Bảy Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 7, imageUrl: '/cards/seven-of-wands.jpg', keywords: ['Bảo vệ quan điểm', 'Kiên cường', 'Thử thách'], meaningUpright: 'Kiên cường bảo vệ lập trường trước áp lực.', meaningReversed: 'Bị áp đảo, đầu hàng trước thách thức.' },
+  { id: 'eight-of-wands', name: 'Eight of Wands', nameVi: 'Tám Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 8, imageUrl: '/cards/eight-of-wands.jpg', keywords: ['Tốc độ', 'Tin tức', 'Hành động nhanh'], meaningUpright: 'Sự tiến triển nhanh chóng và tin tức tích cực.', meaningReversed: 'Hấp vội, trì hoãn giao tiếp.' },
+  { id: 'nine-of-wands', name: 'Nine of Wands', nameVi: 'Chín Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 9, imageUrl: '/cards/nine-of-wands.jpg', keywords: ['Phòng thủ', 'Thận trọng', 'Sức bền'], meaningUpright: 'Đứng vững ở chặng cuối cùng dù mệt mỏi.', meaningReversed: 'Kiệt sức, nghi ngờ quá mức.' },
+  { id: 'ten-of-wands', name: 'Ten of Wands', nameVi: 'Mười Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 10, imageUrl: '/cards/ten-of-wands.jpg', keywords: ['Gánh nặng', 'Áp lực', 'Trách nhiệm'], meaningUpright: 'Gánh vác quá nhiều trách nhiệm trên vai.', meaningReversed: 'Buông bỏ gánh nặng, chia sẻ công việc.' },
+  { id: 'page-of-wands', name: 'Page of Wands', nameVi: 'Tiểu Đồng Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 11, imageUrl: '/cards/page-of-wands.jpg', keywords: ['Khám phá', 'Nhiệt huyết', 'Tin mới'], meaningUpright: 'Tinh thần học hỏi và sẵn sàng khám phá.', meaningReversed: 'Nổi loạn vô căn cứ, thiếu kiên nhẫn.' },
+  { id: 'knight-of-wands', name: 'Knight of Wands', nameVi: 'Hiệp Sĩ Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 12, imageUrl: '/cards/knight-of-wands.jpg', keywords: ['Hành động', 'Dũng cảm', 'Bốc đồng'], meaningUpright: 'Tiến lên phía trước với năng lượng mãnh liệt.', meaningReversed: 'Nóng nảy, thiếu suy nghĩ chín chắn.' },
+  { id: 'queen-of-wands', name: 'Queen of Wands', nameVi: 'Hoàng Hậu Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 13, imageUrl: '/cards/queen-of-wands.jpg', keywords: ['Tự tin', 'Quyến rũ', 'Đam mê'], meaningUpright: 'Người phụ nữ tự tin, quyến rũ và tỏa sáng.', meaningReversed: 'Đố kỵ, thao túng cảm xúc.' },
+  { id: 'king-of-wands', name: 'King of Wands', nameVi: 'Vua Gậy', arcana: 'minor', suit: 'wands', element: 'fire', number: 14, imageUrl: '/cards/king-of-wands.jpg', keywords: ['Lãnh đạo', 'Tầm nhìn', 'Tạo cảm hứng'], meaningUpright: 'Bậc nhà lãnh đạo bẩm sinh truyền cảm hứng.', meaningReversed: 'Độc đoán, áp đặt ý chí.' },
+
+  // ==========================================
+  // MINOR ARCANA: SUIT OF CUPS (14 Cards)
+  // ==========================================
+  { id: 'ace-of-cups', name: 'Ace of Cups', nameVi: 'Ách Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 1, imageUrl: '/cards/ace-of-cups.jpg', keywords: ['Tình yêu đong đầy', 'Trực giác', 'Chữa lành'], meaningUpright: 'Trái tim đong đầy tình yêu và sự đơm hoa kết trái.', meaningReversed: 'Cảm xúc bế tắc, tổn thương tâm hồn.' },
+  { id: 'two-of-cups', name: 'Two of Cups', nameVi: 'Hai Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 2, imageUrl: '/cards/two-of-cups.jpg', keywords: ['Kết nối', 'Đồng điệu', 'Hợp tác'], meaningUpright: 'Sự kết nối đồng điệu hai tâm hồn.', meaningReversed: 'Rạn nứt tình cảm, mất cân bằng.' },
+  { id: 'three-of-cups', name: 'Three of Cups', nameVi: 'Ba Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 3, imageUrl: '/cards/three-of-cups.jpg', keywords: ['Tụ họp', 'Tình bạn', 'Nhiệm màu'], meaningUpright: 'Tụ họp bạn bè và chia sẻ niềm vui.', meaningReversed: 'Tiệc tùng quá đà, bất đồng nhóm.' },
+  { id: 'four-of-cups', name: 'Four of Cups', nameVi: 'Bốn Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 4, imageUrl: '/cards/four-of-cups.jpg', keywords: ['Thờ ơ', 'Bỏ lỡ cơ hội', 'Tĩnh lặng'], meaningUpright: 'Quá tập trung vào nỗi buồn mà bỏ lỡ cơ hội.', meaningReversed: 'Tỉnh thức, sẵn sàng đón nhận cơ hội mới.' },
+  { id: 'five-of-cups', name: 'Five of Cups', nameVi: 'Năm Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 5, imageUrl: '/cards/five-of-cups.jpg', keywords: ['Nuối tiếc', 'Mất mát', 'Nhìn lại'], meaningUpright: 'Nuối tiếc điều đã mất nhưng vẫn còn niềm hy vọng.', meaningReversed: 'Vượt qua nỗi đau, học cách chấp nhận.' },
+  { id: 'six-of-cups', name: 'Six of Cups', nameVi: 'Sáu Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 6, imageUrl: '/cards/six-of-cups.jpg', keywords: ['Kỷ niệm', 'Quá khứ', 'Thơ ngây'], meaningUpright: 'Kỷ niệm tuổi thơ và sự ngây thơ ấm áp.', meaningReversed: 'Bấu vấp quá khứ, không chịu trưởng thành.' },
+  { id: 'seven-of-cups', name: 'Seven of Cups', nameVi: 'Bảy Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 7, imageUrl: '/cards/seven-of-cups.jpg', keywords: ['Ảo tưởng', 'Nhiều lựa chọn', 'Mơ mộng'], meaningUpright: 'Nhiều lựa chọn nhưng cần tỉnh táo né ảo tưởng.', meaningReversed: 'Tỉnh mộng, đưa ra lựa chọn thực tế.' },
+  { id: 'eight-of-cups', name: 'Eight of Cups', nameVi: 'Tám Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 8, imageUrl: '/cards/eight-of-cups.jpg', keywords: ['Rời đi', 'Tìm kiếm ý nghĩa', 'Buông bỏ'], meaningUpright: 'Dũng cảm rời bỏ điều không còn phù hợp.', meaningReversed: 'Níu kéo mối quan hệ độc hại, sợ hãi bước tiếp.' },
+  { id: 'nine-of-cups', name: 'Nine of Cups', nameVi: 'Chín Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 9, imageUrl: '/cards/nine-of-cups.jpg', keywords: ['Mãn nguyện', 'Ước nguyện thành hiện thực'], meaningUpright: 'Sự mãn nguyện và hài lòng tuyệt đối.', meaningReversed: 'Hài lòng bề nổi, tham lam không đáy.' },
+  { id: 'ten-of-cups', name: 'Ten of Cups', nameVi: 'Mười Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 10, imageUrl: '/cards/ten-of-cups.jpg', keywords: ['Hạnh phúc viên mãn', 'Gia đình trọn vẹn'], meaningUpright: 'Hạnh phúc gia đình ấm áp trọn vẹn.', meaningReversed: 'Rạn nứt gia đình, kỳ vọng xa rời thực tế.' },
+  { id: 'page-of-cups', name: 'Page of Cups', nameVi: 'Tiểu Đồng Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 11, imageUrl: '/cards/page-of-cups.jpg', keywords: ['Cảm xúc lãng mạn', 'Thông điệp tình yêu'], meaningUpright: 'Thông điệp cảm xúc dễ thương và trực giác.', meaningReversed: 'Trẻ con, mơ mộng thiếu thực tế.' },
+  { id: 'knight-of-cups', name: 'Knight of Cups', nameVi: 'Hiệp Sĩ Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 12, imageUrl: '/cards/knight-of-cups.jpg', keywords: ['Lãng mạn', 'Theo đuổi ước mơ'], meaningUpright: 'Chàng hiệp sĩ lãng mạn theo đuổi tình yêu.', meaningReversed: 'Thay đổi thất thường, hứa suông.' },
+  { id: 'queen-of-cups', name: 'Queen of Cups', nameVi: 'Hoàng Hậu Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 13, imageUrl: '/cards/queen-of-cups.jpg', keywords: ['Thấu cảm', 'Trực giác', 'Yêu thương'], meaningUpright: 'Người phụ nữ giàu lòng vị tha và thấu cảm.', meaningReversed: 'Ủy mị quá mức, thao túng cảm xúc.' },
+  { id: 'king-of-cups', name: 'King of Cups', nameVi: 'Vua Cốc', arcana: 'minor', suit: 'cups', element: 'water', number: 14, imageUrl: '/cards/king-of-cups.jpg', keywords: ['Làm chủ cảm xúc', 'Minh triết nội tâm'], meaningUpright: 'Bậc thầy làm chủ cảm xúc và bình tĩnh.', meaningReversed: 'Lạnh lùng, kìm kẹp cảm xúc.' },
+
+  // ==========================================
+  // MINOR ARCANA: SUIT OF SWORDS (14 Cards)
+  // ==========================================
+  { id: 'ace-of-swords', name: 'Ace of Swords', nameVi: 'Ách Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 1, imageUrl: '/cards/ace-of-swords.jpg', keywords: ['Sự thật sắc bén', 'Đột phá tư duy', 'Rõ ràng'], meaningUpright: 'Nhận thức sáng tỏ, đột phá tư duy.', meaningReversed: 'Hỗn loạn, hiểu lầm, lời nói sát thương.' },
+  { id: 'two-of-swords', name: 'Two of Swords', nameVi: 'Hai Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 2, imageUrl: '/cards/two-of-swords.jpg', keywords: ['Lưỡng lự', 'Tránh né sự thật', 'Bế tắc'], meaningUpright: 'Phân vân giữa hai lựa chọn khó khăn.', meaningReversed: 'Sự thật bộc lộ, bắt buộc quyết định.' },
+  { id: 'three-of-swords', name: 'Three of Swords', nameVi: 'Ba Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 3, imageUrl: '/cards/three-of-swords.jpg', keywords: ['Tổn thương', 'Đau lòng', 'Chia ly'], meaningUpright: 'Nỗi đau vỡ mộng và sự chia ly.', meaningReversed: 'Chữa lành nỗi đau, tha thứ quá khứ.' },
+  { id: 'four-of-swords', name: 'Four of Swords', nameVi: 'Bốn Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 4, imageUrl: '/cards/four-of-swords.jpg', keywords: ['Nghỉ ngơi', 'Hồi phục', 'Thiền định'], meaningUpright: 'Tạm dừng để hồi phục năng lượng trí óc.', meaningReversed: 'Kiệt sức, quay lại guồng quay quá sớm.' },
+  { id: 'five-of-swords', name: 'Five of Swords', nameVi: 'Năm Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 5, imageUrl: '/cards/five-of-swords.jpg', keywords: ['Thắng làm vua', 'Tổn thương lòng tự trọng'], meaningUpright: 'Chiến thắng đắng chát gây tổn thương.', meaningReversed: 'Buông bỏ tranh cãi vô ích.' },
+  { id: 'six-of-swords', name: 'Six of Swords', nameVi: 'Sáu Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 6, imageUrl: '/cards/six-of-swords.jpg', keywords: ['Rời xa giông bão', 'Bình yên'], meaningUpright: 'Vượt qua giai đoạn sóng gió tìm lại bình yên.', meaningReversed: 'Níu kéo quá khứ đau thương.' },
+  { id: 'seven-of-swords', name: 'Seven of Swords', nameVi: 'Bảy Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 7, imageUrl: '/cards/seven-of-swords.jpg', keywords: ['Lén lút', 'Chiến thuật', 'Giấu giếm'], meaningUpright: 'Cần khéo léo chiến thuật né trực diện.', meaningReversed: 'Sự thật phơi bày, tự lừa dối.' },
+  { id: 'eight-of-swords', name: 'Eight of Swords', nameVi: 'Tám Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 8, imageUrl: '/cards/eight-of-swords.jpg', keywords: ['Tự trói buộc', 'Cạm bẫy tâm trí'], meaningUpright: 'Cảm giác bế tắc do chính tâm trí tự tạo.', meaningReversed: 'Mở mắt nhìn ra sự thật, tự do.' },
+  { id: 'nine-of-swords', name: 'Nine of Swords', nameVi: 'Chín Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 9, imageUrl: '/cards/nine-of-swords.jpg', keywords: ['Lo âu', 'Mất ngủ', 'Ác mộng'], meaningUpright: 'Nỗi lo lắng thái quá gây mất ngủ.', meaningReversed: 'Vượt qua suy sụp, giải tỏa lo âu.' },
+  { id: 'ten-of-swords', name: 'Ten of Swords', nameVi: 'Mười Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 10, imageUrl: '/cards/ten-of-swords.jpg', keywords: ['Chạm đáy', 'Kết thúc đau đớn', 'Khởi đầu mới'], meaningUpright: 'Cơn bão chạm đáy, chỉ còn đường tiến lên.', meaningReversed: 'Hồi phục sau biến cố lớn.' },
+  { id: 'page-of-swords', name: 'Page of Swords', nameVi: 'Tiểu Đồng Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 11, imageUrl: '/cards/page-of-swords.jpg', keywords: ['Tò mò', 'Sắc bén', 'Thu thập thông tin'], meaningUpright: 'Tư duy nhanh nhạy và học hỏi thông tin.', meaningReversed: 'Nói dối, soi mói đời tư người khác.' },
+  { id: 'knight-of-swords', name: 'Knight of Swords', nameVi: 'Hiệp Sĩ Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 12, imageUrl: '/cards/knight-of-swords.jpg', keywords: ['Quyết đoán', 'Xung phong', 'Thẳng thắn'], meaningUpright: 'Lao về phía trước với quyết tâm sắc bén.', meaningReversed: 'Bốc đồng, tàn nhẫn trong lời nói.' },
+  { id: 'queen-of-swords', name: 'Queen of Swords', nameVi: 'Hoàng Hậu Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 13, imageUrl: '/cards/queen-of-swords.jpg', keywords: ['Lý trí', 'Độc lập', 'Công bằng'], meaningUpright: 'Người phụ nữ lý trí, độc lập và nhìn rõ sự thật.', meaningReversed: 'Cay nghiệt, lạnh lùng quá mức.' },
+  { id: 'king-of-swords', name: 'King of Swords', nameVi: 'Vua Kiếm', arcana: 'minor', suit: 'swords', element: 'air', number: 14, imageUrl: '/cards/king-of-swords.jpg', keywords: ['Quyền lực lý trí', 'Kỷ luật tư duy'], meaningUpright: 'Bậc thầy về tư duy logic và công lý.', meaningReversed: 'Thao túng tư duy, độc tài tàn nhẫn.' },
+
+  // ==========================================
+  // MINOR ARCANA: SUIT OF PENTACLES (14 Cards)
+  // ==========================================
+  { id: 'ace-of-pentacles', name: 'Ace of Pentacles', nameVi: 'Ách Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 1, imageUrl: '/cards/ace-of-pentacles.jpg', keywords: ['Cơ hội tài chính', 'Thực tế vững chắc'], meaningUpright: 'Cơ hội tài chính và nền tảng sự nghiệp.', meaningReversed: 'Tài chính thất thoát, bỏ lỡ cơ hội.' },
+  { id: 'two-of-pentacles', name: 'Two of Pentacles', nameVi: 'Hai Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 2, imageUrl: '/cards/two-of-pentacles.jpg', keywords: ['Cân bằng cuộc sống', 'Linh hoạt'], meaningUpright: 'Khéo léo cân bằng nhiều công việc cùng lúc.', meaningReversed: 'Mất cân bằng tài chính, quá tải.' },
+  { id: 'three-of-pentacles', name: 'Three of Pentacles', nameVi: 'Ba Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 3, imageUrl: '/cards/three-of-pentacles.jpg', keywords: ['Làm việc nhóm', 'Kỹ năng chuyên môn'], meaningUpright: 'Hợp tác hiệu quả gặt hái thành công.', meaningReversed: 'Thiếu hợp tác, tay nghề chưa chín.' },
+  { id: 'four-of-pentacles', name: 'Four of Pentacles', nameVi: 'Bốn Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 4, imageUrl: '/cards/four-of-pentacles.jpg', keywords: ['Tích trữ', 'Sợ mất mát', 'An toàn'], meaningUpright: 'Giữ chặt tài sản và tìm kiếm an toàn.', meaningReversed: 'Keo kiệt quá mức hoặc chi tiêu vội vã.' },
+  { id: 'five-of-pentacles', name: 'Five of Pentacles', nameVi: 'Năm Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 5, imageUrl: '/cards/five-of-pentacles.jpg', keywords: ['Thiếu thốn', 'Tài chính khó khăn'], meaningUpright: 'Thách thức tài chính hoặc cảm giác cô độc.', meaningReversed: 'Thoát khỏi khó khăn, tìm thấy trợ giúp.' },
+  { id: 'six-of-pentacles', name: 'Six of Pentacles', nameVi: 'Sáu Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 6, imageUrl: '/cards/six-of-pentacles.jpg', keywords: ['Cho và nhận', 'Hào sảng'], meaningUpright: 'Sự chia sẻ tài chính fair-play và hào sảng.', meaningReversed: 'Bất công tài chính, mắc nợ nần.' },
+  { id: 'seven-of-pentacles', name: 'Seven of Pentacles', nameVi: 'Bảy Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 7, imageUrl: '/cards/seven-of-pentacles.jpg', keywords: ['Kiên nhẫn', 'Đánh giá thành quả'], meaningUpright: 'Kiên nhẫn chờ đợi thành quả lao động.', meaningReversed: 'Sóng gió đầu tư, nôn nóng mất kiên nhẫn.' },
+  { id: 'eight-of-pentacles', name: 'Eight of Pentacles', nameVi: 'Tám Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 8, imageUrl: '/cards/eight-of-pentacles.jpg', keywords: ['Chăm chỉ', 'Rèn luyện kỹ năng'], meaningUpright: 'Tập trung rèn luyện tay nghề và kỷ luật.', meaningReversed: 'Thiếu tập trung, sản phẩm hời hợt.' },
+  { id: 'nine-of-pentacles', name: 'Nine of Pentacles', nameVi: 'Chín Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 9, imageUrl: '/cards/nine-of-pentacles.jpg', keywords: ['Độc lập tài chính', 'Thưởng thức cuộc sống'], meaningUpright: 'Tự chủ tài chính và tận hưởng thành quả.', meaningReversed: 'Tiêu xài hoang phí, độc lập giả tạo.' },
+  { id: 'ten-of-pentacles', name: 'Ten of Pentacles', nameVi: 'Mười Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 10, imageUrl: '/cards/ten-of-pentacles.jpg', keywords: ['Gia sản vững bền', 'Thịnh vượng'], meaningUpright: 'An toàn tài chính lâu dài và thịnh vượng gia đình.', meaningReversed: 'Tranh chấp tài sản, đầu tư rủi ro.' },
+  { id: 'page-of-pentacles', name: 'Page of Pentacles', nameVi: 'Tiểu Đồng Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 11, imageUrl: '/cards/page-of-pentacles.jpg', keywords: ['Cơ hội mới', 'Học hỏi thực tế'], meaningUpright: 'Khát khao học hỏi và cơ hội nghề nghiệp mới.', meaningReversed: 'Thiếu cam kết, học hành lười biếng.' },
+  { id: 'knight-of-pentacles', name: 'Knight of Pentacles', nameVi: 'Hiệp Sĩ Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 12, imageUrl: '/cards/knight-of-pentacles.jpg', keywords: ['Cần mẫn', 'Đáng tin cậy', 'Trách nhiệm'], meaningUpright: 'Kiên trì, cần mẫn và vô cùng đáng tin cậy.', meaningReversed: 'Cứng nhắc, nhàm chán, bảo thủ.' },
+  { id: 'queen-of-pentacles', name: 'Queen of Pentacles', nameVi: 'Hoàng Hậu Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 13, imageUrl: '/cards/queen-of-pentacles.jpg', keywords: ['Chăm sóc gia đình', 'Quản lý tài chính tốt'], meaningUpright: 'Ấm áp, quản lý tài chính giỏi và vun vén.', meaningReversed: 'Quá chú trọng vật chất, bỏ mặc cảm xúc.' },
+  { id: 'king-of-pentacles', name: 'King of Pentacles', nameVi: 'Vua Tiền', arcana: 'minor', suit: 'pentacles', element: 'earth', number: 14, imageUrl: '/cards/king-of-pentacles.jpg', keywords: ['Đế chế tài chính', 'Thịnh vượng vững chắc'], meaningUpright: 'Bậc thầy quản lý tài sản và xây dựng đế chế.', meaningReversed: 'Tham lam tài sản, coi trọng tiền bạc hơn con người.' }
 ];
 
 export function getCardById(id: string): TarotCard | undefined {

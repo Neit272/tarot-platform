@@ -39,6 +39,7 @@ export default function TarotDeck() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(1050);
   const [pointerX, setPointerX] = useState<number | null>(null);
+  const animFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
     const updateWidth = () => {
@@ -75,13 +76,27 @@ export default function TarotDeck() {
     }
   }, [isAllChosen]);
 
+  // Đồng bộ tần số quét màn hình (144Hz / 120Hz / 60Hz) triệt tiêu hoàn toàn giật lag khi di chuột nhanh
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!containerRef.current || isShuffling || isAllChosen) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setPointerX(e.clientX - rect.left);
+    const clientX = e.clientX;
+
+    if (animFrameRef.current !== null) return;
+
+    animFrameRef.current = requestAnimationFrame(() => {
+      if (containerRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        setPointerX(clientX - rect.left);
+      }
+      animFrameRef.current = null;
+    });
   };
 
   const handlePointerLeave = () => {
+    if (animFrameRef.current !== null) {
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+    }
     setPointerX(null);
   };
 
@@ -105,7 +120,7 @@ export default function TarotDeck() {
               Hãy chọn thêm <strong className="text-[var(--accent)] font-medium">{targetCount - currentCount}</strong> lá bài từ dải 78 lá bài bên dưới.
             </span>
           ) : (
-            <span>Bấm vào từng lá bài để lật ngửa trước khi lắng nghe Nhà Tiên Tri Arcanum.</span>
+            <span>Bấm vào từng lá bài để lật ngửa trước khi xem thông điệp.</span>
           )}
         </p>
 
@@ -145,7 +160,7 @@ export default function TarotDeck() {
                   onClick={fetchAIInterpretation}
                   className="px-5 py-2.5 rounded-lg bg-[var(--accent)] text-white font-medium text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-sm cursor-pointer"
                 >
-                  <span>Mở Tiên Tri Arcanum</span>
+                  <span>Xem thông điệp</span>
                 </motion.button>
               )}
             </div>
@@ -218,19 +233,19 @@ export default function TarotDeck() {
       <AnimatePresence>
         {!isFanHidden && (
           <motion.div
-            initial={{ opacity: 1, height: 370 }}
+            initial={{ opacity: 1, height: 420 }}
             animate={{
               opacity: isFading ? 0 : 1,
-              height: isFading ? 0 : 370,
+              height: isFading ? 0 : 420,
               scale: isFading ? 0.92 : 1,
             }}
             exit={{ opacity: 0, height: 0, scale: 0.9 }}
             transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full flex flex-col items-center justify-center overflow-hidden"
+            className="w-full flex flex-col items-center justify-center overflow-visible transform-gpu pt-2"
           >
             <div
               ref={containerRef}
-              className="relative w-full h-[370px] flex items-center justify-center overflow-x-hidden overflow-y-hidden cursor-pointer"
+              className="relative w-full h-[420px] flex items-center justify-center overflow-visible cursor-pointer"
               onPointerMove={handlePointerMove}
               onPointerLeave={handlePointerLeave}
             >
@@ -275,7 +290,7 @@ export default function TarotDeck() {
                     return (
                       <motion.div
                         key={i}
-                        className="absolute"
+                        className="absolute transform-gpu"
                         style={{ zIndex: i }}
                         animate={{ x, y, rotate, rotateY, scale }}
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: (i % 4) * 0.015 }}
@@ -286,13 +301,13 @@ export default function TarotDeck() {
                   })}
                 </motion.div>
               ) : (
-                /* Full 78-Card Arc Fan Deck */
+                /* Full 78-Card Arc Fan Deck (Nội Hóa GPU Interpolation Siêu Mượt 144FPS) */
                 <motion.div
                   key="fandeck-container"
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="relative w-full h-full flex items-center justify-center"
+                  className="relative w-full h-full flex items-center justify-center transform-gpu"
                 >
                   {shuffledDeck.map((card, index) => {
                     const isSelected = selectedCards.some((sc) => sc.card.id === card.id);
@@ -311,15 +326,18 @@ export default function TarotDeck() {
                     let waveLift = 0;
                     if (pointerX !== null && !isFanFolded) {
                       const dist = Math.abs(pointerX - centerX);
-                      const normDist = Math.max(0, Math.min(1, 1 - dist / 110));
-                      waveLift = -26 * normDist * normDist;
+                      const radius = 110;
+                      if (dist < radius) {
+                        const normDist = 1 - dist / radius;
+                        waveLift = -34 * Math.pow(normDist, 2.3);
+                      }
                     }
 
                     return (
                       <motion.div
                         key={card.id}
                         layoutId={`card-slot-${card.id}`}
-                        className="absolute top-10 cursor-pointer transform-gpu"
+                        className="absolute top-14 cursor-pointer transform-gpuWillChange"
                         style={{ zIndex: index + 1 }}
                         animate={{
                           x: baseX,
@@ -329,7 +347,7 @@ export default function TarotDeck() {
                         transition={
                           isFanFolded
                             ? { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
-                            : { type: 'spring', stiffness: 420, damping: 28, mass: 0.4 }
+                            : { duration: 0.14, ease: 'easeOut' }
                         }
                         onClick={() => !isFanFolded && selectCardFromDeck(card)}
                       >
