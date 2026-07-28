@@ -1,7 +1,7 @@
 # PRODUCT.md - Arcanum Tarot Platform
 
 ## Overview
-Arcanum Tarot is a high-end, personal interactive single-page web application (SPA) that combines traditional Tarot reading with AI (LLM) interpretation and fluid 3D visual card animations.
+Arcanum Tarot is a high-end, personal interactive single-page web application (SPA) that combines traditional Tarot reading with AI (LLM) interpretation, interactive follow-up chat, and fluid 3D visual card animations.
 
 ## Product Intent
 - **Category**: Interactive Web App / AI Persona Showcase
@@ -48,12 +48,15 @@ Arcanum Tarot is a high-end, personal interactive single-page web application (S
 - Person 1 default role is fixed as `"Người hỏi"`.
 - Dynamic addition/removal of subsequent participants with customizable free-text roles (e.g. "Đối phương", "Sếp").
 - **Leap Year & Days-in-Month Calendar Validation**: Day dropdown dynamically restricts maximum available days based on the selected Month and Year (February 28/29 days, April/June/Sept/Nov 30 days, Jan/Mar/May/July/Aug/Oct/Dec 31 days). Auto-adjusts invalid day selections.
-- **Objective Fallback**: If participant details are left blank, headers are omitted from the LLM prompt to ensure unbiased, objective readings.
 
 ### 4. Form Validation & Single-Draw Flow
 - **Form Requirement**: Custom web app UI error banner enforces required question input before card shuffling (no native browser popups).
 - **Fixed Fate Reading**: "Chọn lại" button is removed once cards are drawn; quẻ bài remains fixed for fate integrity.
 - **Full Reading Reset**: Clicking "Tạo bàn bài mới" clears all inputs, questions, and participant data completely.
+
+### 5. AI Follow-Up Chat (Trò Chuyện Nối Tiếp Với AI Tarot Master)
+- **Full Context Memory**: Passes original question, drawn cards, and initial 4-section interpretation into the system prompt.
+- **Interactive Follow-Up**: Allows users to type free-form follow-up questions to delve deeper into individual cards, relationships, or advice.
 
 ---
 
@@ -63,13 +66,14 @@ Arcanum Tarot is a high-end, personal interactive single-page web application (S
   - [src/app/page.tsx](file:///home/tieens/Github/tarot-platform/src/app/page.tsx): Main SPA state orchestrator & header/footer layout.
   - [src/app/layout.tsx](file:///home/tieens/Github/tarot-platform/src/app/layout.tsx): Root layout with metadata, fonts (`Cinzel`, `Plus Jakarta Sans`), and hydration suppression.
   - [src/app/globals.css](file:///home/tieens/Github/tarot-platform/src/app/globals.css): OKLCH & CSS custom variables for dual theme tokens.
-- **Serverless API Route**:
-  - [src/app/api/tarot/interpret/route.ts](file:///home/tieens/Github/tarot-platform/src/app/api/tarot/interpret/route.ts): Handles LLM inference via Google Gemini API (`@google/genai` / `gemini-flash-latest`) using the custom 100% exact System Prompt.
+- **Serverless API Routes**:
+  - [src/app/api/tarot/interpret/route.ts](file:///home/tieens/Github/tarot-platform/src/app/api/tarot/interpret/route.ts): Handles initial Tarot interpretation via Google Gemini API (`@google/genai` / `gemini-flash-latest`).
+  - [src/app/api/tarot/chat/route.ts](file:///home/tieens/Github/tarot-platform/src/app/api/tarot/chat/route.ts): Handles follow-up Q&A conversation while maintaining 100% full reading context.
 - **State Management**:
-  - [src/lib/store/useTarotStore.ts](file:///home/tieens/Github/tarot-platform/src/lib/store/useTarotStore.ts): Zustand store for app step state, topic, spread, participants, card deck, and AI interpretation.
+  - [src/lib/store/useTarotStore.ts](file:///home/tieens/Github/tarot-platform/src/lib/store/useTarotStore.ts): Zustand store for app step state, topic, spread, participants, card deck, AI interpretation, and chat messages.
 - **Core Components**:
   - [src/components/tarot/QuestionForm.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/QuestionForm.tsx): Form for topics, spreads, participants, and question entry.
-  - [src/components/tarot/TarotDeck.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/TarotDeck.tsx): 78-card interactive 3D arc fan deck & 3D shuffle animation.
-  - [src/components/tarot/SpreadLayout.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/SpreadLayout.tsx): Grid display for drawn cards with 3D flip controls.
-  - [src/components/tarot/AIInterpretationView.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/AIInterpretationView.tsx): Editorial journal view displaying I, II, III, IV Roman Numeral sections and anti-orphan quotes.
+  - [src/components/tarot/TarotDeck.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/TarotDeck.tsx): 78-card interactive 3D arc fan deck & target slot flying animation.
+  - [src/components/tarot/AIInterpretationView.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/AIInterpretationView.tsx): Editorial journal view displaying I, II, III, IV Roman Numeral sections and cosmic quotes.
+  - [src/components/tarot/TarotChatSection.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/TarotChatSection.tsx): Anti AI Slop text-based chat interface for follow-up questions.
   - [src/components/tarot/Card3D.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/Card3D.tsx): Interactive 3D card tilt & flip component using `/public/card-back.jpg`.

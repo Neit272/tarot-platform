@@ -14,22 +14,23 @@
 - [src/app/page.tsx](file:///home/tieens/Github/tarot-platform/src/app/page.tsx): Main interactive SPA reading experience & state orchestrator.
 - [src/app/layout.tsx](file:///home/tieens/Github/tarot-platform/src/app/layout.tsx): Root layout with metadata, fonts (`Cinzel`, `Plus Jakarta Sans`), and hydration suppression.
 - [src/app/globals.css](file:///home/tieens/Github/tarot-platform/src/app/globals.css): OKLCH dark ambient color tokens, glow effects, and custom scrollbars.
-- [src/app/api/tarot/interpret/route.ts](file:///home/tieens/Github/tarot-platform/src/app/api/tarot/interpret/route.ts): Serverless API route for invoking LLM (Gemini) with structured Tarot reading system prompt.
+- [src/app/api/tarot/interpret/route.ts](file:///home/tieens/Github/tarot-platform/src/app/api/tarot/interpret/route.ts): Serverless API route for invoking initial Tarot reading LLM interpretation.
+- [src/app/api/tarot/chat/route.ts](file:///home/tieens/Github/tarot-platform/src/app/api/tarot/chat/route.ts): Serverless API route for follow-up AI Tarot Master chat maintaining 100% full context memory.
 
 ### Types & Data Models (`src/types`)
-- [src/types/tarot.ts](file:///home/tieens/Github/tarot-platform/src/types/tarot.ts): Type definitions for Tarot Cards (Arcana, Suit, Meaning, Orientation), Spreads, User Input, Participants, and AI Reading Schema.
+- [src/types/tarot.ts](file:///home/tieens/Github/tarot-platform/src/types/tarot.ts): Type definitions for Tarot Cards, Spreads, User Input, Participants, AI Reading Schema, and ChatMessage.
 
 ### Domain Logic & AI Engine (`src/lib`)
 - [src/lib/tarot-data.ts](file:///home/tieens/Github/tarot-platform/src/lib/tarot-data.ts): Full 78-card dataset (Major & Minor Arcana) with titles, descriptions, keywords, and SVG artwork mappings.
 - [src/lib/spreads.ts](file:///home/tieens/Github/tarot-platform/src/lib/spreads.ts): Spread configurations (Single Card, 3-Card Past/Present/Future, Celtic Cross).
-- [src/lib/store/useTarotStore.ts](file:///home/tieens/Github/tarot-platform/src/lib/store/useTarotStore.ts): Zustand state store for reading flow, active spread, drawn cards, user questions, participants, and AI interpretation state.
+- [src/lib/store/useTarotStore.ts](file:///home/tieens/Github/tarot-platform/src/lib/store/useTarotStore.ts): Zustand state store for reading flow, active spread, drawn cards, user questions, participants, AI interpretation, and chat messages.
 - [src/lib/ai/prompt-builder.ts](file:///home/tieens/Github/tarot-platform/src/lib/ai/prompt-builder.ts): System prompt & persona engineering for the Tarot Master AI interpreter.
 
 ### UI Components (`src/components`)
 - [src/components/tarot/Card3D.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/Card3D.tsx): 3D CSS / Framer Motion card flip, tilt, and hover interactive component using `/public/card-back.jpg`.
-- [src/components/tarot/TarotDeck.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/TarotDeck.tsx): Interactive 78-card deck fanning out, 3D multi-phase shuffling, and card drawing UI.
+- [src/components/tarot/TarotDeck.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/TarotDeck.tsx): Interactive 78-card deck fanning out, target slot flying animation, 3D multi-phase shuffling, and card drawing UI.
 - [src/components/tarot/SpreadLayout.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/SpreadLayout.tsx): Layout container positioning drawn cards into their respective spread positions.
 - [src/components/tarot/QuestionForm.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/QuestionForm.tsx): Mystical user input form for topics, spreads, dynamic participants with leap year calendar validation, and required question entry.
 - [src/components/tarot/AIInterpretationView.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/AIInterpretationView.tsx): Editorial journal view displaying I, II, III, IV Roman Numeral sections and anti-orphan quotes.
-- [src/components/tarot/CardArtSVG.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/CardArtSVG.tsx): Vector artwork and SVG card face renderer.
+- [src/components/tarot/TarotChatSection.tsx](file:///home/tieens/Github/tarot-platform/src/components/tarot/TarotChatSection.tsx): Anti AI Slop text-based follow-up chat component for asking questions directly to the AI Tarot Master.
 - [src/components/animations/ParticleBackground.tsx](file:///home/tieens/Github/tarot-platform/src/components/animations/ParticleBackground.tsx): Ambient particle canvas effect for deep atmospheric immersion.

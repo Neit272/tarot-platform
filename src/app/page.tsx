@@ -20,7 +20,7 @@ export default function Home() {
             Arcanum Tarot
           </span>
           <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-main)] text-[var(--text-muted)]">
-            AI Journal
+            Nhà Tiên Tri Arcanum
           </span>
         </div>
 
@@ -47,7 +47,7 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Main Experience Container (Duy trì duy nhất TarotDeck gắn liền 1 Canvas duy nhất) */}
+      {/* Main Experience Container */}
       <main className="flex-1 flex flex-col justify-center items-center py-2">
         {step === 'QUESTION' ? <QuestionForm /> : <TarotDeck />}
       </main>

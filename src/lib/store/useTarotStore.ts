@@ -6,7 +6,8 @@ import {
   SelectedCard, 
   SpreadType, 
   TarotCard,
-  Participant
+  Participant,
+  ChatMessage
 } from '@/types/tarot';
 import { SPREADS } from '@/lib/spreads';
 import { getRandomCards } from '@/lib/tarot-data';
@@ -43,6 +44,11 @@ interface TarotStoreState {
   interpretation: AIInterpretation | null;
   interpretationError: string | null;
 
+  // Chat Follow-Up State
+  chatMessages: ChatMessage[];
+  isChatLoading: boolean;
+  chatError: string | null;
+
   // Actions
   setQuestion: (q: string) => void;
   setTopic: (t: ReadingTopic) => void;
@@ -60,6 +66,7 @@ interface TarotStoreState {
   flipAllCards: () => void;
   
   fetchAIInterpretation: () => Promise<void>;
+  sendChatMessage: (messageText: string) => Promise<void>;
   resetReading: () => void;
 }
 
@@ -83,6 +90,10 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
   isInterpreting: false,
   interpretation: null,
   interpretationError: null,
+
+  chatMessages: [],
+  isChatLoading: false,
+  chatError: null,
 
   setQuestion: (question) => set({ question }),
   setTopic: (topic) => set({ topic }),
@@ -122,7 +133,10 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
       shufflePhase: 'idle',
       isShuffling: false,
       interpretation: null,
-      interpretationError: null
+      interpretationError: null,
+      chatMessages: [],
+      isChatLoading: false,
+      chatError: null
     });
   },
 
@@ -199,7 +213,6 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
 
   fetchAIInterpretation: async () => {
     const { question, topic, spreadType, participants, selectedCards } = get();
-    // Giữ nguyên step hiện tại (không chuyển step) để giao diện 3D không bị unmount
     set({ isInterpreting: true, interpretationError: null });
 
     try {
@@ -239,6 +252,63 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
     }
   },
 
+  sendChatMessage: async (messageText: string) => {
+    const text = messageText.trim();
+    if (!text) return;
+
+    const { question, topic, spreadType, participants, selectedCards, interpretation, chatMessages, isChatLoading } = get();
+    if (isChatLoading) return;
+
+    const userMsg: ChatMessage = {
+      id: String(Date.now()),
+      role: 'user',
+      content: text,
+      timestamp: Date.now(),
+    };
+
+    const nextMessages = [...chatMessages, userMsg];
+    set({ chatMessages: nextMessages, isChatLoading: true, chatError: null });
+
+    try {
+      const response = await fetch('/api/tarot/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          question,
+          topic,
+          spreadType,
+          participants,
+          selectedCards,
+          interpretation,
+          messages: chatMessages,
+          newMessage: text,
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Không thể kết nối với Tarot Master.');
+      }
+
+      const data = await response.json();
+      const assistantMsg: ChatMessage = {
+        id: String(Date.now() + 1),
+        role: 'assistant',
+        content: data.reply || 'Xin lỗi, tôi chưa thể giải đáp lúc này.',
+        timestamp: Date.now(),
+      };
+
+      set({
+        chatMessages: [...nextMessages, assistantMsg],
+        isChatLoading: false
+      });
+    } catch (err: any) {
+      set({
+        chatError: err.message || 'Có lỗi xảy ra khi gửi tin nhắn.',
+        isChatLoading: false
+      });
+    }
+  },
+
   resetReading: () => {
     set({
       step: 'QUESTION',
@@ -252,7 +322,10 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
       shufflePhase: 'idle',
       isShuffling: false,
       interpretation: null,
-      interpretationError: null
+      interpretationError: null,
+      chatMessages: [],
+      isChatLoading: false,
+      chatError: null
     });
   }
 }));

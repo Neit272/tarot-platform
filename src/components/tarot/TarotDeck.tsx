@@ -105,7 +105,7 @@ export default function TarotDeck() {
               Hãy chọn thêm <strong className="text-[var(--accent)] font-medium">{targetCount - currentCount}</strong> lá bài từ dải 78 lá bài bên dưới.
             </span>
           ) : (
-            <span>Bấm vào từng lá bài để lật ngửa trước khi xem diễn giải AI.</span>
+            <span>Bấm vào từng lá bài để lật ngửa trước khi lắng nghe Nhà Tiên Tri Arcanum.</span>
           )}
         </p>
 
@@ -145,7 +145,7 @@ export default function TarotDeck() {
                   onClick={fetchAIInterpretation}
                   className="px-5 py-2.5 rounded-lg bg-[var(--accent)] text-white font-medium text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-sm cursor-pointer"
                 >
-                  <span>Xem diễn giải AI</span>
+                  <span>Mở Tiên Tri Arcanum</span>
                 </motion.button>
               )}
             </div>
@@ -153,7 +153,7 @@ export default function TarotDeck() {
         </div>
       </div>
 
-      {/* Target Slots Container (Nâng kích thước lá bài to hơn rõ rệt trên Desktop) */}
+      {/* Target Slots Container */}
       <div
         className={`w-full grid gap-4 md:gap-8 justify-items-center transition-all duration-500 ${
           spreadType === 'single'
@@ -176,7 +176,7 @@ export default function TarotDeck() {
                 {pos.nameVi}
               </span>
 
-              {/* Slot Frame lớn sắc nét hơn (185px x 305px trên Desktop) */}
+              {/* Slot Frame */}
               <div className="relative w-[145px] h-[240px] sm:w-[165px] sm:h-[275px] md:w-[185px] md:h-[305px] rounded-lg border-2 border-dashed border-[var(--border-main)] bg-[var(--bg-subtle)]/40 flex items-center justify-center transition-all">
                 {selectedSlot && (
                   <motion.div
@@ -351,7 +351,7 @@ export default function TarotDeck() {
         )}
       </AnimatePresence>
 
-      {/* AI Interpretation Section (Tích hợp liên tục nối tiếp ngay bên dưới bàn bài 3D) */}
+      {/* AI Interpretation Section */}
       {showAIView && <AIInterpretationView />}
     </div>
   );

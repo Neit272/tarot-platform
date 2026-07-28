@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTarotStore } from '@/lib/store/useTarotStore';
+import TarotChatSection from './TarotChatSection';
 
 // Helper chống rơi từ đơn lẻ (Orphan words) ở cuối câu bằng cách gắn Non-Breaking Space (\u00A0) cho 4 từ cuối
 function preventOrphans(text: string): string {
@@ -53,7 +54,7 @@ export default function AIInterpretationView() {
             Khai mở các tầng ý nghĩa...
           </h4>
           <p className="text-xs text-[var(--text-muted)] font-light max-w-sm leading-relaxed mx-auto">
-            Đang tổng hợp thông điệp từ câu hỏi và nguồn năng lượng các lá bài của bạn.
+            Nhà Tiên Tri Arcanum đang thì thầm cùng các vì sao để tổng hợp thông điệp cho bạn.
           </p>
         </div>
       </div>
@@ -90,7 +91,7 @@ export default function AIInterpretationView() {
       {/* Editorial Header Banner */}
       <div className="text-center space-y-3 pb-4 border-b border-[var(--border-main)]">
         <div className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--border-main)] text-[11px] font-sans font-medium uppercase tracking-wider">
-          <span>Nhật Ký Giải Bài Tarot</span>
+          <span>Lời Tiên Tri Arcanum</span>
         </div>
 
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-[var(--text-main)] tracking-wide">
@@ -185,6 +186,9 @@ export default function AIInterpretationView() {
           &quot;{preventOrphans(interpretation.cosmicQuote)}&quot;
         </p>
       </div>
+
+      {/* Interactive AI Tarot Master Chat Section */}
+      <TarotChatSection />
 
       {/* Bottom Footer Actions */}
       <div className="flex items-center justify-center pt-4">
