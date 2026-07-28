@@ -4,8 +4,6 @@ import React from 'react';
 import { useTarotStore } from '@/lib/store/useTarotStore';
 import QuestionForm from '@/components/tarot/QuestionForm';
 import TarotDeck from '@/components/tarot/TarotDeck';
-import SpreadLayout from '@/components/tarot/SpreadLayout';
-import AIInterpretationView from '@/components/tarot/AIInterpretationView';
 
 export default function Home() {
   const { step, resetReading, theme, toggleTheme } = useTarotStore();
@@ -49,12 +47,9 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Main Experience Container */}
+      {/* Main Experience Container (Duy trì duy nhất TarotDeck gắn liền 1 Canvas duy nhất) */}
       <main className="flex-1 flex flex-col justify-center items-center py-2">
-        {step === 'QUESTION' && <QuestionForm />}
-        {step === 'DRAWING' && <TarotDeck />}
-        {step === 'REVEALING' && <SpreadLayout />}
-        {step === 'AI_READING' && <AIInterpretationView />}
+        {step === 'QUESTION' ? <QuestionForm /> : <TarotDeck />}
       </main>
 
       {/* Minimal Clean Footer */}

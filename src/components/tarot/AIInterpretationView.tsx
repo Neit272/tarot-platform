@@ -1,9 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTarotStore } from '@/lib/store/useTarotStore';
-import Card3D from './Card3D';
 
 // Helper chống rơi từ đơn lẻ (Orphan words) ở cuối câu bằng cách gắn Non-Breaking Space (\u00A0) cho 4 từ cuối
 function preventOrphans(text: string): string {
@@ -20,23 +19,41 @@ export default function AIInterpretationView() {
     isInterpreting,
     interpretation,
     interpretationError,
-    selectedCards,
     question,
     resetReading,
   } = useTarotStore();
 
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Tự động cuộn nhẹ xuống khu vực luận giải khi có kết quả hoặc đang tải
+  useEffect(() => {
+    if (isInterpreting || interpretation) {
+      containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [isInterpreting, interpretation]);
+
   if (isInterpreting) {
     return (
-      <div className="w-full min-h-[420px] flex flex-col items-center justify-center p-6 text-center space-y-4">
-        <div className="relative w-12 h-12 flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full border-2 border-[var(--border-main)] border-t-[var(--accent)] animate-spin" />
+      <div 
+        ref={containerRef}
+        className="w-full max-w-2xl mx-auto flex flex-col items-center justify-center p-8 text-center space-y-4 pt-12 border-t border-[var(--border-main)] mt-8 scroll-mt-6"
+      >
+        {/* Subtle Pulsing Ring */}
+        <div className="relative w-14 h-14 flex items-center justify-center">
+          <motion.div
+            animate={{ scale: [1, 1.25, 1], opacity: [0.3, 0.8, 0.3] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute inset-0 rounded-full border border-[var(--accent)]"
+          />
+          <div className="w-2.5 h-2.5 rounded-full bg-[var(--accent)]" />
         </div>
-        <div className="space-y-1">
-          <h3 className="font-serif text-xl font-normal text-[var(--text-main)]">
-            Đang kết nối năng lượng các lá bài...
-          </h3>
-          <p className="text-xs text-[var(--text-muted)] font-light max-w-xs leading-relaxed">
-            AI Tarot Master đang phân tích mối liên hệ sâu sắc giữa các lá bài của bạn.
+
+        <div className="space-y-1.5 pt-1">
+          <h4 className="font-serif text-lg md:text-xl font-normal text-[var(--text-main)] tracking-wide">
+            Khai mở các tầng ý nghĩa...
+          </h4>
+          <p className="text-xs text-[var(--text-muted)] font-light max-w-sm leading-relaxed mx-auto">
+            Đang tổng hợp thông điệp từ câu hỏi và nguồn năng lượng các lá bài của bạn.
           </p>
         </div>
       </div>
@@ -45,13 +62,16 @@ export default function AIInterpretationView() {
 
   if (interpretationError) {
     return (
-      <div className="w-full max-w-lg mx-auto p-6 text-center bg-[var(--bg-card)] rounded-xl border border-[var(--border-main)]">
+      <div 
+        ref={containerRef}
+        className="w-full max-w-lg mx-auto p-6 text-center bg-[var(--bg-card)] rounded-xl border border-[var(--border-main)] mt-8 scroll-mt-6"
+      >
         <p className="text-xs text-[var(--text-muted)] mb-4">{interpretationError}</p>
         <button
           onClick={resetReading}
-          className="px-4 py-2 rounded-lg bg-[var(--accent)] text-white text-xs uppercase font-medium"
+          className="px-4 py-2 rounded-lg bg-[var(--accent)] text-white text-xs uppercase font-medium cursor-pointer"
         >
-          Tạo bàn mới
+          Tạo bàn bài mới
         </button>
       </div>
     );
@@ -61,12 +81,14 @@ export default function AIInterpretationView() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      ref={containerRef}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full max-w-3xl mx-auto px-4 py-6 space-y-8"
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full max-w-3xl mx-auto px-2 pt-10 pb-12 space-y-10 border-t border-[var(--border-main)] mt-8 scroll-mt-6"
     >
       {/* Editorial Header Banner */}
-      <div className="text-center space-y-3 pb-2 border-b border-[var(--border-main)]">
+      <div className="text-center space-y-3 pb-4 border-b border-[var(--border-main)]">
         <div className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--border-main)] text-[11px] font-sans font-medium uppercase tracking-wider">
           <span>Nhật Ký Giải Bài Tarot</span>
         </div>
@@ -82,33 +104,6 @@ export default function AIInterpretationView() {
             </p>
           </div>
         )}
-      </div>
-
-      {/* Drawn Cards Strip */}
-      <div className="bg-[var(--bg-card)] p-4 md:p-6 rounded-xl border border-[var(--border-main)] shadow-sm">
-        <span className="block text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)] text-center mb-4 font-medium">
-          Các Lá Bài Đã Rút
-        </span>
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-          {selectedCards.map((sc, i) => (
-            <div key={i} className="flex flex-col items-center">
-              <span className="text-[10px] font-sans uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-main)] text-[var(--accent)] mb-2 font-medium">
-                {sc.position.nameVi}
-              </span>
-              <Card3D
-                card={sc.card}
-                isFlipped={true}
-                isReversed={sc.isReversed}
-                width={100}
-                height={165}
-                showLabel={false}
-              />
-              <span className="text-xs font-serif text-[var(--text-main)] mt-2 font-normal text-center">
-                {sc.card.nameVi} {sc.isReversed ? '(Ngược)' : ''}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* I. Overview Section */}

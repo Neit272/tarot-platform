@@ -68,7 +68,7 @@ export default function Card3D({
       >
         {/* CRITICAL: NO overflow-hidden here! overflow-hidden flattens 3D preserve-3d context */}
         <motion.div
-          className="w-full h-full relative rounded-[6px] shadow-sm transition-transform duration-700 border border-[#3a352e]"
+          className="w-full h-full relative rounded-[6px] shadow-sm border border-[#3a352e]"
           style={{ transformStyle: 'preserve-3d' }}
           animate={{
             rotateY: isFlipped ? 180 : 0,

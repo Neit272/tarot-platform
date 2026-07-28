@@ -180,12 +180,6 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
 
     const nextSelected = [...selectedCards, newSelected];
     set({ selectedCards: nextSelected });
-
-    if (nextSelected.length === config.cardCount) {
-      setTimeout(() => {
-        set({ step: 'REVEALING' });
-      }, 500);
-    }
   },
 
   toggleCardFlip: (index) => {
@@ -205,7 +199,8 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
 
   fetchAIInterpretation: async () => {
     const { question, topic, spreadType, participants, selectedCards } = get();
-    set({ isInterpreting: true, interpretationError: null, step: 'AI_READING' });
+    // Giữ nguyên step hiện tại (không chuyển step) để giao diện 3D không bị unmount
+    set({ isInterpreting: true, interpretationError: null });
 
     try {
       const response = await fetch('/api/tarot/interpret', {
