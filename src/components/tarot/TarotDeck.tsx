@@ -31,9 +31,8 @@ export default function TarotDeck() {
   const allFlipped = isAllChosen && selectedCards.every((sc) => sc.isFlipped);
   const showAIView = isInterpreting || interpretation !== null || interpretationError !== null;
 
-  // States cho 3 giai đoạn: Đóng quạt (0.8s) -> Dừng (0.1s) -> Mờ dần (1.0s) -> Ẩn
+  // State cho chuyển động xếp gọn & biến mất mượt mà khi chọn đủ lá bài
   const [isFanFolded, setIsFanFolded] = useState(false);
-  const [isFading, setIsFading] = useState(false);
   const [isFanHidden, setIsFanHidden] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -52,26 +51,18 @@ export default function TarotDeck() {
     return () => window.removeEventListener('resize', updateWidth);
   }, []);
 
-  // Chuỗi thời gian chuyển động 3 bước khi chọn đủ lá bài
+  // Chuyển động 2 bước mượt mà: Gom bài (0.45s) -> Thu gọn chiều cao & mờ dần (0.45s)
   useEffect(() => {
     if (isAllChosen) {
       setIsFanFolded(true);
 
-      const fadeTimer = setTimeout(() => {
-        setIsFading(true);
-      }, 900);
-
       const hideTimer = setTimeout(() => {
         setIsFanHidden(true);
-      }, 1950);
+      }, 450);
 
-      return () => {
-        clearTimeout(fadeTimer);
-        clearTimeout(hideTimer);
-      };
+      return () => clearTimeout(hideTimer);
     } else {
       setIsFanFolded(false);
-      setIsFading(false);
       setIsFanHidden(false);
     }
   }, [isAllChosen]);
@@ -103,7 +94,7 @@ export default function TarotDeck() {
   const totalCards = shuffledDeck.length;
 
   return (
-    <div className="w-full flex flex-col items-center justify-center py-2 px-2 max-w-5xl mx-auto select-none space-y-6">
+    <div className="w-full flex flex-col items-center justify-center py-2 px-2 max-w-5xl mx-auto select-none gap-y-6">
       {/* Header Info */}
       <div className="text-center max-w-lg space-y-1.5">
         <span className="text-[11px] font-sans font-medium tracking-wide uppercase px-3 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--border-main)]">
@@ -131,12 +122,12 @@ export default function TarotDeck() {
               <button
                 onClick={shuffleDeck}
                 disabled={isShuffling || currentCount > 0}
-                className="px-4 py-2 rounded-lg bg-[var(--accent)] text-white hover:opacity-90 transition-all text-xs font-medium uppercase tracking-wider disabled:opacity-40 cursor-pointer shadow-sm"
+                className="px-4 py-2.5 rounded-lg bg-[var(--accent)] text-[#121110] font-mono font-bold border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 transition-all text-xs uppercase tracking-wider disabled:opacity-40 cursor-pointer"
               >
                 <span>{isShuffling ? 'Đang xào bài...' : 'Bắt đầu xào bài'}</span>
               </button>
 
-              <span className="text-xs font-mono text-[var(--text-muted)] border border-[var(--border-main)] px-3 py-1.5 rounded-lg bg-[var(--bg-card)]">
+              <span className="text-xs font-mono font-bold text-[var(--text-main)] border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] px-3.5 py-2 rounded-lg bg-[var(--bg-card)]">
                 Đã chọn {currentCount} / {targetCount} lá
               </span>
             </>
@@ -147,7 +138,7 @@ export default function TarotDeck() {
               {!allFlipped && (
                 <button
                   onClick={flipAllCards}
-                  className="px-4 py-2 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-main)] text-[var(--text-main)] hover:border-[var(--border-hover)] transition-all text-xs font-sans cursor-pointer"
+                  className="px-4 py-2.5 rounded-lg bg-[var(--bg-subtle)] border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] text-[var(--text-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_var(--border-main)] transition-all text-xs font-mono font-bold cursor-pointer"
                 >
                   <span>Lật tất cả</span>
                 </button>
@@ -158,7 +149,7 @@ export default function TarotDeck() {
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   onClick={fetchAIInterpretation}
-                  className="px-5 py-2.5 rounded-lg bg-[var(--accent)] text-white font-medium text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-sm cursor-pointer"
+                  className="px-5 py-3 rounded-lg bg-[var(--accent)] text-[#121110] font-mono font-bold border-2 border-[var(--border-main)] shadow-[3.5px_3.5px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4.5px_4.5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 transition-all text-xs tracking-wider uppercase cursor-pointer"
                 >
                   <span>Xem thông điệp</span>
                 </motion.button>
@@ -168,8 +159,10 @@ export default function TarotDeck() {
         </div>
       </div>
 
-      {/* Target Slots Container */}
-      <div
+      {/* Target Slots Container with Tactile Micro-Pop Effect */}
+      <motion.div
+        animate={isAllChosen ? { scale: [1, 1.035, 1], y: [0, -5, 0] } : { scale: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.45 }}
         className={`w-full grid gap-4 md:gap-8 justify-items-center transition-all duration-500 ${
           spreadType === 'single'
             ? 'grid-cols-1 max-w-xs'
@@ -209,6 +202,7 @@ export default function TarotDeck() {
                       width={185}
                       height={305}
                       showLabel={false}
+                      noShadow={true}
                     />
                   </motion.div>
                 )}
@@ -219,7 +213,7 @@ export default function TarotDeck() {
                 <motion.p
                   initial={{ opacity: 0, y: 2 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-xs md:text-sm font-serif font-normal text-[var(--text-main)] mt-2.5 text-center max-w-[160px] leading-tight"
+                  className="text-xs md:text-sm font-serif font-bold text-[var(--text-main)] mt-2.5 text-center max-w-[160px] leading-tight"
                 >
                   {selectedSlot.card.nameVi} {selectedSlot.isReversed ? '(Ngược)' : ''}
                 </motion.p>
@@ -227,25 +221,32 @@ export default function TarotDeck() {
             </div>
           );
         })}
-      </div>
+      </motion.div>
 
-      {/* Main 78-Card Arc Deck Container */}
+      {/* Main 78-Card Arc Deck Container with Sink-Down Transition */}
       <AnimatePresence>
         {!isFanHidden && (
           <motion.div
-            initial={{ opacity: 1, height: 420 }}
-            animate={{
-              opacity: isFading ? 0 : 1,
-              height: isFading ? 0 : 420,
-              scale: isFading ? 0.92 : 1,
+            initial={{ opacity: 1, height: 480, y: 0, scale: 1 }}
+            animate={{ opacity: 1, height: 480, y: 0, scale: 1 }}
+            exit={{ 
+              opacity: 0, 
+              height: 0, 
+              y: 75, 
+              scale: 0.88, 
+              paddingTop: 0, 
+              paddingBottom: 0, 
+              marginTop: 0, 
+              marginBottom: 0 
             }}
-            exit={{ opacity: 0, height: 0, scale: 0.9 }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full flex flex-col items-center justify-center overflow-visible transform-gpu pt-2"
+            transition={{ duration: 0.55, ease: [0.32, 0, 0.67, 0] }}
+            className={`w-full flex flex-col items-center justify-center transform-gpu ${
+              isFanFolded ? 'overflow-hidden' : 'overflow-visible'
+            }`}
           >
             <div
               ref={containerRef}
-              className="relative w-full h-[420px] flex items-center justify-center overflow-visible cursor-pointer"
+              className="relative w-full h-[480px] flex items-center justify-center overflow-visible cursor-pointer"
               onPointerMove={handlePointerMove}
               onPointerLeave={handlePointerLeave}
             >
@@ -263,22 +264,22 @@ export default function TarotDeck() {
                     let x = 0, y = 0, rotate = 0, scale = 1, rotateY = 0;
 
                     if (shufflePhase === 'split') {
-                      x = isLeft ? -80 + i * 1.5 : 80 - i * 1.5;
+                      x = isLeft ? -90 + i * 1.8 : 90 - i * 1.8;
                       rotateY = isLeft ? -18 : 18;
                       y = -i * 0.8;
                     } else if (shufflePhase === 'riffle') {
-                      x = isLeft ? -25 + (i % 5) * 6 : 25 - (i % 5) * 6;
+                      x = isLeft ? -30 + (i % 5) * 7 : 30 - (i % 5) * 7;
                       y = (i - 12) * 4;
                       rotate = (i % 2 === 0 ? 1 : -1) * (i * 1.5);
                     } else if (shufflePhase === 'bridge') {
-                      x = (i - 12) * 7.5;
-                      y = -Math.sin((i / 24) * Math.PI) * 48;
+                      x = (i - 12) * 8.5;
+                      y = -Math.sin((i / 24) * Math.PI) * 52;
                       rotate = (i - 12) * 1.8;
                       scale = 0.96;
                     } else if (shufflePhase === 'burst') {
                       const angleRad = ((i / 24) * 360 * Math.PI) / 180;
-                      x = Math.cos(angleRad) * 115;
-                      y = Math.sin(angleRad) * 75;
+                      x = Math.cos(angleRad) * 135;
+                      y = Math.sin(angleRad) * 85;
                       rotate = (i / 24) * 360;
                       scale = 0.9;
                     } else if (shufflePhase === 'converge') {
@@ -295,13 +296,13 @@ export default function TarotDeck() {
                         animate={{ x, y, rotate, rotateY, scale }}
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: (i % 4) * 0.015 }}
                       >
-                        <Card3D width={115} height={190} isFlipped={false} disabled />
+                        <Card3D width={135} height={220} isFlipped={false} disabled />
                       </motion.div>
                     );
                   })}
                 </motion.div>
               ) : (
-                /* Full 78-Card Arc Fan Deck (Nội Hóa GPU Interpolation Siêu Mượt 144FPS) */
+                /* Full 78-Card Arc Fan Deck (Phóng to kích thước bài & dải xòe fit với bàn bài) */
                 <motion.div
                   key="fandeck-container"
                   initial={{ opacity: 0, scale: 0.96 }}
@@ -313,23 +314,23 @@ export default function TarotDeck() {
                     const isSelected = selectedCards.some((sc) => sc.card.id === card.id);
                     if (isSelected) return null;
 
-                    const visualScale = 0.52;
+                    const visualScale = 0.65;
                     const normalized = totalCards <= 1 ? 0 : (index / (totalCards - 1)) * 2 - 1;
-                    const fanWidth = Math.min(0.86 * containerWidth, 1100);
+                    const fanWidth = Math.min(0.84 * containerWidth, 1050);
                     const cardWidth = 210 * visualScale;
                     const centerX = containerWidth / 2 + normalized * (fanWidth / 2 - cardWidth / 2);
 
                     const baseX = isFanFolded ? 0 : centerX - containerWidth / 2;
-                    const baseY = isFanFolded ? 0 : 70 * Math.pow(Math.abs(normalized), 1.6) - 15;
+                    const baseY = isFanFolded ? 0 : 75 * Math.pow(Math.abs(normalized), 1.6) - 5;
                     const rotation = isFanFolded ? 0 : 25 * normalized;
 
                     let waveLift = 0;
                     if (pointerX !== null && !isFanFolded) {
                       const dist = Math.abs(pointerX - centerX);
-                      const radius = 110;
+                      const radius = 120;
                       if (dist < radius) {
                         const normDist = 1 - dist / radius;
-                        waveLift = -34 * Math.pow(normDist, 2.3);
+                        waveLift = -38 * Math.pow(normDist, 2.3);
                       }
                     }
 
@@ -353,8 +354,8 @@ export default function TarotDeck() {
                       >
                         <Card3D
                           card={card}
-                          width={115}
-                          height={190}
+                          width={135}
+                          height={220}
                           isFlipped={false}
                           showLabel={false}
                           disabled={true}

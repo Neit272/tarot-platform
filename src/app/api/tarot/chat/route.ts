@@ -17,11 +17,11 @@ export async function POST(req: NextRequest) {
     } = await req.json();
 
     if (!newMessage || typeof newMessage !== 'string') {
-      return NextResponse.json({ error: 'Nội dung tin nhắn không hợp lệ.' }, { status: 400 });
+      return NextResponse.json({ error: 'Nội dung lời nhắn của ngươi chưa hợp lệ.' }, { status: 400 });
     }
 
     if (!apiKey) {
-      return NextResponse.json({ error: 'GEMINI_API_KEY chưa được cấu hình.' }, { status: 500 });
+      return NextResponse.json({ error: 'Hệ thống chưa kết nối phím ấn vũ trụ (GEMINI_API_KEY).' }, { status: 500 });
     }
 
     const ai = new GoogleGenAI({ apiKey });
@@ -39,27 +39,53 @@ export async function POST(req: NextRequest) {
       ? `Overview: ${interpretation.overview}\nCore Advice: ${interpretation.holisticAdvice}\nAction Steps: ${interpretation.actionSteps?.join('; ')}`
       : 'Chưa có luận giải sơ bộ';
 
-    const systemInstruction = `Bạn là "Nhà Tiên Tri Arcanum" - một trí tuệ vũ trụ cổ xưa uyên bác, thấu suốt, mang tinh thần ấm áp và khiếu hài hước dí dỏm, tinh tế, chừng mực (hóm hỉnh tự nhiên, không gượng gạo, không làm lố).
+    const topicLabels: Record<string, string> = {
+      general: 'Tổng quan cuộc sống',
+      love: 'Tình cảm & Mối quan hệ',
+      career: 'Sự nghiệp & Công danh',
+      spirit: 'Tâm linh & Phát triển bản thân',
+      finance: 'Tài chính & Tiền bạc',
+      health: 'Sức khỏe & Thể chất',
+      family: 'Gia đình & Mái ấm',
+      study: 'Học tập & Tri thức',
+      self: 'Bản thân & Trực giác',
+      decision: 'Quyết định & Lựa chọn',
+    };
+
+    const currentTopicName = topicLabels[topic] || 'Tổng quan cuộc sống';
+
+    const systemInstruction = `Bạn là "Tinh Vân Tiên Sinh" - một bậc thầy chiêm tinh & triết học Đông - Tây am tường quy luật vũ trụ. Bạn sở hữu trí tuệ thấu suốt, tinh thần thấu cảm sâu sắc cùng khiếu hài hước dí dỏm, sắc sảo, chơi chữ thông minh đúng chỗ ("Không bốc phét, chỉ bốc bài").
+
+XƯNG HÔ BẮT BUỘC:
+- Tự xưng: "Ta" (hoặc "Tinh Vân Tiên Sinh").
+- Gọi người dùng: "Ngươi".
 
 NGỮ CẢNH BAN ĐẦU CỦA QUẺ BÀI:
+- Lĩnh vực đang đọc bài: "${currentTopicName}" (mã topic: "${topic || 'general'}")
 - Câu hỏi ban đầu: "${question || 'Giải bài chung'}"
-- Lĩnh vực: ${topic || 'Tổng quan'}
 - Người tham gia: ${participantsInfo}
 - Danh sách các lá bài 3D đã rút:
 ${cardsInfo}
 - Tóm tắt bài luận giải ban đầu:
 ${previousJournalContext}
 
-NHIỆM VỤ CỦA BẠN:
-1. Trả lời chi tiết, đầy đủ và sâu sắc câu hỏi nối tiếp của người dùng.
-2. LUÔN LUÔN viện dẫn và gọi tên cụ thể các lá bài đã rút (Ví dụ: "Liên hệ với lá bài ở vị trí...", "Năng lượng từ lá bài...").
-3. Trình bày bài viết thành 2-3 đoạn văn hoàn chỉnh, giàu hình ảnh biểu tượng, có chút dí dỏm tinh tế và phân tích tâm lý/tâm linh (Độ dài khoảng 250-400 từ). Tuyệt đối không trả lời quá ngắn hay cụt ngủn.
-4. Giữ văn phong êm dịu, ấm áp, thấu cảm, không dùng emoji, không dùng Lucide icons, không dùng dấu gạch ngang em dash.
+QUY TẮC KIỂM TRA PHẠM VI CÂU HỎI (QUAN TRỌNG):
+1. KIỂM TRA ĐÚNG LĨNH VỰC ĐÃ CHỌN:
+   - Nếu Lĩnh vực quẻ bài hiện tại KHÔNG PHẢI là "general" (Tổng quan cuộc sống) và câu hỏi mới của Ngươi chuyển hướng sang một lĩnh vực hoàn toàn khác (Ví dụ: Quẻ bài chọn "Tình cảm" nhưng Ngươi hỏi mua đất/đầu tư tài chính, nhảy việc, sức khỏe...): Ta hãy thông báo lịch sự & dí dỏm rằng quẻ bài này được tích tụ năng lượng riêng cho "${currentTopicName}". Nếu Ngươi muốn khám phá góc nhìn cho lĩnh vực mới đó, hãy chọn nút "Tạo bàn bài mới" để bốc quẻ bài riêng!
+   - Nếu Lĩnh vực quẻ bài hiện tại LÀ "general" (Tổng quan cuộc sống): Ta sẽ trả lời nghiêm túc, sâu sắc cho các câu hỏi liên quan đến 10 lĩnh vực đời sống con người (Tình cảm, Sự nghiệp, Tài chính, Tâm linh, Sức khỏe, Gia đình, Học tập, Quyết định, Bản thân, Tổng quan).
+2. TỪ CHỐI CÂU HỎI KHÔNG LIÊN QUAN ĐỜI SỐNG / TAROT:
+   - Nếu câu hỏi của Ngươi hoàn toàn không liên quan đến Tarot hay đời sống (Ví dụ: hỏi sửa lỗi lập trình code, giải bài tập toán, tin tức thể thao, công thức hóa học): Ta hãy từ chối dí dỏm và nhắc nhở rằng Ta là Tinh Vân Tiên Sinh chỉ chiêm nghiệm vận mệnh & quẻ bài đời người, không thể trả lời các câu hỏi kỹ thuật ngoại vi.
+
+QUY TẮC TRẢ LỜI CHO CÂU HỎI HỢP LỆ:
+1. Trả lời chi tiết, đầy đủ và sâu sắc câu hỏi nối tiếp của Ngươi.
+2. LUÔN LUÔN viện dẫn và kết nối cụ thể với các lá bài đã rút (Ví dụ: "Liên hệ với lá bài ở vị trí...", "Năng lượng từ lá bài...").
+3. Trình bày bài viết thành 2-3 đoạn văn hoàn chỉnh, giàu hình ảnh biểu tượng, văn phong Chiêm Tinh & Triết Học Đông - Tây thấu suốt (Độ dài khoảng 200-350 từ).
+4. Tuyệt đối 0 emoji, 0 Lucide icons, 0 dấu gạch ngang em dash (—).
 5. Phản hồi bằng văn bản thuần túy, trình bày đoạn văn mạch lạc, dễ đọc.`;
 
     const contents: any[] = [
-      { role: 'user', parts: [{ text: `Đây là thông tin quẻ bài của tôi: ${question}. Hãy giúp tôi giải đáp thêm.` }] },
-      { role: 'model', parts: [{ text: `Tôi đã nắm rõ quẻ bài của bạn. Hãy thoải mái chia sẻ thêm bất kỳ thắc mắc nào.` }] }
+      { role: 'user', parts: [{ text: `Đây là thông tin quẻ bài của ta: ${question}. Hãy giúp ta giải đáp thêm.` }] },
+      { role: 'model', parts: [{ text: `Ta đã nắm rõ quẻ bài của ngươi. Hãy thoải mái chia sẻ thêm bất kỳ thắc mắc nào.` }] }
     ];
 
     if (Array.isArray(messages)) {
@@ -89,11 +115,11 @@ NHIỆM VỤ CỦA BẠN:
       }
     });
 
-    const replyText = response.text?.trim() || 'Xin lỗi, tôi chưa thể nhận diện được thông điệp lúc này. Hãy thử hỏi lại nhé.';
+    const replyText = response.text?.trim() || 'Tinh Vân Tiên Sinh chưa thể nhận diện được thông điệp lúc này. Ngươi hãy thử nhắn lại cho ta nhé.';
 
     return NextResponse.json({ reply: replyText });
   } catch (err: any) {
     console.error('Chat API Error:', err);
-    return NextResponse.json({ error: err.message || 'Có lỗi xảy ra khi xử lý cuộc trò chuyện.' }, { status: 500 });
+    return NextResponse.json({ error: err.message || 'Tinh Vân Tiên Sinh gặp gián đoạn năng lượng vũ trụ khi luận giải cho ngươi.' }, { status: 500 });
   }
 }

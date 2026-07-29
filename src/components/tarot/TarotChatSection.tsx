@@ -23,19 +23,19 @@ export default function TarotChatSection() {
   };
 
   return (
-    <section className="w-full pt-8 border-t border-[var(--border-main)] mt-10 space-y-6">
+    <section className="w-full pt-8 border-t-2 border-[var(--border-main)] mt-10 space-y-6">
       {/* Header */}
-      <div className="text-center space-y-2">
-        <div className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--border-main)] text-[11px] font-sans font-medium uppercase tracking-wider">
-          <span>Hội Thoại Nối Tiếp</span>
+      <div className="text-center space-y-2.5">
+        <div className="inline-flex items-center px-3.5 py-1 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] text-[11px] font-mono font-bold uppercase tracking-widest shadow-[2.5px_2.5px_0px_var(--border-main)]">
+          <span>03 // HỘI THOẠI NỐI TIẾP</span>
         </div>
 
-        <h3 className="font-serif text-2xl md:text-3xl font-normal text-[var(--text-main)] tracking-wide">
-          Trò Chuyện Cùng Nhà Tiên Tri Arcanum
+        <h3 className="font-serif text-2xl md:text-4xl font-bold text-[var(--text-main)] tracking-wide">
+          Trò Chuyện Cùng Tinh Vân Tiên Sinh
         </h3>
 
-        <p className="text-xs text-[var(--text-muted)] font-light max-w-md mx-auto leading-relaxed">
-          Bạn có thể nhắn tin hỏi thêm Nhà Tiên Tri Arcanum về lá bài hay bất kỳ trăn trở nào của mình.
+        <p className="text-xs md:text-sm text-[var(--text-muted)] font-light max-w-md mx-auto leading-relaxed">
+          Bạn có thể nhắn tin hỏi thêm Tinh Vân Tiên Sinh về lá bài hay bất kỳ trăn trở nào của mình.
         </p>
       </div>
 
@@ -51,15 +51,15 @@ export default function TarotChatSection() {
                 msg.role === 'user' ? 'items-end' : 'items-start'
               }`}
             >
-              <span className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-muted)] mb-1 px-1 font-medium">
-                {msg.role === 'user' ? 'Bạn' : 'Nhà Tiên Tri Arcanum'}
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-main)] mb-1 px-1 font-bold">
+                {msg.role === 'user' ? 'Bạn' : 'Tinh Vân Tiên Sinh'}
               </span>
 
               <div
-                className={`p-4 rounded-xl text-xs md:text-sm font-light leading-relaxed max-w-[85%] border shadow-sm ${
+                className={`p-4 rounded-xl text-xs md:text-sm leading-relaxed max-w-[85%] border-2 border-[var(--border-main)] ${
                   msg.role === 'user'
-                    ? 'bg-[var(--accent)] text-white border-transparent rounded-tr-none'
-                    : 'bg-[var(--bg-card)] text-[var(--text-main)] border-[var(--border-main)] rounded-tl-none font-serif'
+                    ? 'bg-[var(--accent)] text-white shadow-[3px_3px_0px_var(--border-main)] font-mono'
+                    : 'bg-[var(--bg-card)] text-[var(--text-main)] shadow-[3px_3px_0px_var(--border-main)] font-serif'
                 }`}
               >
                 <p className="whitespace-pre-line [text-wrap:pretty]">{msg.content}</p>
@@ -74,13 +74,13 @@ export default function TarotChatSection() {
               animate={{ opacity: 1, y: 0 }}
               className="flex flex-col items-start"
             >
-              <span className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-muted)] mb-1 px-1 font-medium">
-                Nhà Tiên Tri Arcanum
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-main)] mb-1 px-1 font-bold">
+                Tinh Vân Tiên Sinh
               </span>
-              <div className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)] rounded-tl-none flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-ping" />
-                <span className="text-xs font-serif italic text-[var(--text-muted)]">
-                  Đang suy ngẫm cùng các vì sao...
+              <div className="p-4 rounded-xl bg-[var(--bg-card)] border-2 border-[var(--border-main)] shadow-[3px_3px_0px_var(--border-main)] flex items-center gap-2.5">
+                <div className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] animate-ping" />
+                <span className="text-xs font-serif italic text-[var(--text-muted)] font-medium">
+                  Tinh Vân Tiên Sinh đang suy ngẫm cùng các vì sao...
                 </span>
               </div>
             </motion.div>
@@ -92,26 +92,26 @@ export default function TarotChatSection() {
 
       {/* Error Notice */}
       {chatError && (
-        <div className="max-w-md mx-auto text-center p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)]">
-          <p className="text-xs text-[var(--text-muted)]">{chatError}</p>
+        <div className="max-w-md mx-auto text-center p-3.5 rounded-lg bg-red-500/10 border-1.5 border-red-500 shadow-[2.5px_2.5px_0px_#ef4444]">
+          <p className="text-xs text-red-600 dark:text-red-400 font-mono font-bold">{chatError}</p>
         </div>
       )}
 
       {/* Single Input Form */}
-      <form onSubmit={handleSubmit} className="max-w-2xl mx-auto flex items-center gap-2 pt-2">
+      <form onSubmit={handleSubmit} className="max-w-2xl mx-auto flex items-center gap-2.5 pt-2">
         <input
           type="text"
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          placeholder="Hỏi thêm Nhà Tiên Tri Arcanum về quẻ bài hoặc tình huống của bạn..."
+          placeholder="Hỏi thêm Tinh Vân Tiên Sinh về quẻ bài..."
           disabled={isChatLoading}
-          className="flex-1 px-4 py-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-main)] text-[var(--text-main)] text-xs md:text-sm placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--accent)] transition-all font-sans"
+          className="flex-1 px-4 py-3.5 rounded-xl bg-[var(--bg-card)] border-2 border-[var(--border-main)] text-[var(--text-main)] text-xs md:text-sm placeholder-[var(--text-subtle)] focus:outline-none focus:shadow-[3px_3px_0px_var(--border-main)] transition-all font-mono"
         />
 
         <button
           type="submit"
           disabled={!inputText.trim() || isChatLoading}
-          className="px-5 py-3 rounded-lg bg-[var(--accent)] text-white text-xs font-medium uppercase tracking-wider hover:opacity-90 transition-all disabled:opacity-40 cursor-pointer whitespace-nowrap shadow-sm"
+          className="px-6 py-3.5 rounded-xl bg-[var(--accent)] text-[#121110] text-xs font-mono font-bold uppercase tracking-wider border-2 border-[var(--border-main)] shadow-[3px_3px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1.5px_1.5px_0px_var(--border-main)] transition-all disabled:opacity-40 cursor-pointer whitespace-nowrap"
         >
           <span>{isChatLoading ? 'Đang gửi' : 'Hỏi'}</span>
         </button>

@@ -30,8 +30,8 @@ export default function RootLayout({
       className={`${cinzel.variable} ${jakarta.variable} ${theme}`}
     >
       <head>
-        <title>Arcanum Tarot - Lật bài, mở bài.</title>
-        <meta name="description" content="Arcanum Tarot. Lật bài, mở bài." />
+        <title>Tinh Vân Tarot - Không Bốc Phét, Chỉ Bốc Bài!</title>
+        <meta name="description" content="Tinh Vân Tarot. Không bốc phét, chỉ bốc bài." />
         <link rel="icon" href="/icon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/icon.png" />
       </head>

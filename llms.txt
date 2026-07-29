@@ -1,4 +1,4 @@
-# Tarot Platform (Arcanum Tarot) Navigation Map
+# Tarot Platform (Tinh Vân Tarot) Navigation Map
 
 > A high-end, mystical AI-powered Tarot Reading Single Page Application built with Next.js 16, React 19, Tailwind CSS v4, Framer Motion, and Google GenAI / OpenAI LLM APIs.
 

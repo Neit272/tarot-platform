@@ -17,6 +17,7 @@ interface Card3DProps {
   positionLabel?: string;
   className?: string;
   disabled?: boolean;
+  noShadow?: boolean;
 }
 
 export default function Card3D({
@@ -30,6 +31,7 @@ export default function Card3D({
   positionLabel,
   className = '',
   disabled = false,
+  noShadow = false,
 }: Card3DProps) {
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
@@ -54,7 +56,9 @@ export default function Card3D({
     return (
       <div className={`flex flex-col items-center select-none ${className}`}>
         <div
-          className="relative rounded-[6px] shadow-sm border border-[#3a352e] bg-[#141312] overflow-hidden transform-gpu"
+          className={`relative rounded-[6px] border-2 border-[var(--border-main)] bg-[#141312] overflow-hidden transform-gpu ${
+            noShadow ? 'shadow-none' : 'shadow-[3px_3px_0px_var(--border-main)]'
+          }`}
           style={{ width, height }}
         >
           <Image
@@ -74,7 +78,7 @@ export default function Card3D({
     <div className={`flex flex-col items-center select-none ${className}`}>
       {/* Minimal Position Badge */}
       {positionLabel && (
-        <span className="mb-2 text-[11px] font-sans font-medium tracking-wide uppercase px-2.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-muted)] border border-[var(--border-main)] whitespace-nowrap">
+        <span className="mb-2 text-[10px] font-mono font-bold tracking-wider uppercase px-3 py-1 rounded bg-[var(--bg-subtle)] text-[var(--text-main)] border-1.5 border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)] whitespace-nowrap">
           {positionLabel}
         </span>
       )}
@@ -86,12 +90,14 @@ export default function Card3D({
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={!disabled ? onClick : undefined}
-        whileHover={!disabled ? { y: -4 } : undefined}
+        whileHover={!disabled ? { y: -5 } : undefined}
         transition={{ type: 'spring', stiffness: 280, damping: 22 }}
       >
         {/* CRITICAL: NO overflow-hidden here! overflow-hidden flattens 3D preserve-3d context */}
         <motion.div
-          className="w-full h-full relative rounded-[6px] shadow-sm border border-[#3a352e]"
+          className={`w-full h-full relative rounded-[8px] border-2 border-[var(--border-main)] ${
+            noShadow ? 'shadow-none' : 'shadow-[3px_3px_0px_var(--border-main)]'
+          }`}
           style={{ transformStyle: 'preserve-3d' }}
           animate={{
             rotateY: isFlipped ? 180 : 0,
@@ -102,7 +108,7 @@ export default function Card3D({
         >
           {/* CARD BACK (Face Down - Visible when rotateY = 0) */}
           <div
-            className="absolute inset-0 w-full h-full rounded-[6px] bg-[#141312] overflow-hidden shadow-sm flex items-center justify-center p-[1px]"
+            className="absolute inset-0 w-full h-full rounded-[6px] bg-[#121110] overflow-hidden flex items-center justify-center p-[1px]"
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
@@ -123,7 +129,7 @@ export default function Card3D({
 
           {/* CARD FRONT (Face Up - Visible when rotateY = 180) */}
           <div
-            className="absolute inset-0 w-full h-full rounded-[6px] bg-black overflow-hidden shadow-sm flex items-center justify-center p-0.5"
+            className="absolute inset-0 w-full h-full rounded-[6px] bg-black overflow-hidden flex items-center justify-center p-0.5"
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
@@ -146,7 +152,7 @@ export default function Card3D({
               <CardArtSVG card={card} isReversed={isReversed} />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center bg-[var(--bg-subtle)] p-2 text-center">
-                <span className="font-serif text-xs text-[var(--text-main)]">Tarot Card</span>
+                <span className="font-serif text-xs text-[var(--text-main)] font-bold">Tarot Card</span>
               </div>
             )}
           </div>
@@ -158,9 +164,9 @@ export default function Card3D({
         <motion.div
           initial={{ opacity: 0, y: 3 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-2 text-center"
+          className="mt-2.5 text-center"
         >
-          <p className="font-serif font-normal text-xs text-[var(--text-main)] tracking-wide">
+          <p className="font-serif font-bold text-xs text-[var(--text-main)] tracking-wide">
             {card.nameVi} {isReversed ? '(Ngược)' : ''}
           </p>
         </motion.div>

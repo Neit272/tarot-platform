@@ -54,7 +54,7 @@ export default function AIInterpretationView() {
             Khai mở các tầng ý nghĩa...
           </h4>
           <p className="text-xs text-[var(--text-muted)] font-light max-w-sm leading-relaxed mx-auto">
-            Nhà Tiên Tri Arcanum đang thì thầm cùng các vì sao để tổng hợp thông điệp cho bạn.
+            Tinh Vân Tiên Sinh đang thì thầm cùng các vì sao để tổng hợp thông điệp cho bạn.
           </p>
         </div>
       </div>
@@ -86,21 +86,21 @@ export default function AIInterpretationView() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full max-w-3xl mx-auto px-2 pt-10 pb-12 space-y-10 border-t border-[var(--border-main)] mt-8 scroll-mt-6"
+      className="w-full max-w-3xl mx-auto px-2 pt-10 pb-12 space-y-10 border-t-2 border-[var(--border-main)] mt-8 scroll-mt-6"
     >
       {/* Editorial Header Banner */}
-      <div className="text-center space-y-3 pb-4 border-b border-[var(--border-main)]">
-        <div className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--border-main)] text-[11px] font-sans font-medium uppercase tracking-wider">
-          <span>Lời Tiên Tri Arcanum</span>
+      <div className="text-center space-y-3 pb-6 border-b-2 border-[var(--border-main)]">
+        <div className="inline-flex items-center px-3.5 py-1 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] text-[11px] font-mono font-bold uppercase tracking-widest shadow-[2.5px_2.5px_0px_var(--border-main)]">
+          <span>02 // LỜI TIÊN TRI TINH VÂN</span>
         </div>
 
-        <h2 className="font-serif text-3xl md:text-4xl font-normal text-[var(--text-main)] tracking-wide">
+        <h2 className="font-serif text-3xl md:text-5xl font-bold text-[var(--text-main)] tracking-wide">
           Hành Trình Khai Mở Tâm Thức
         </h2>
 
         {question && (
-          <div className="max-w-md mx-auto pt-1">
-            <p className="text-xs md:text-sm text-[var(--text-muted)] font-serif italic bg-[var(--bg-subtle)] px-4 py-2 rounded-lg border border-[var(--border-main)] inline-block [text-wrap:balance]">
+          <div className="max-w-md mx-auto pt-2">
+            <p className="text-xs md:text-sm text-[var(--text-main)] font-serif italic bg-[var(--bg-subtle)] px-5 py-2.5 rounded-lg border-1.5 border-[var(--border-main)] shadow-[3px_3px_0px_var(--border-main)] inline-block [text-wrap:balance]">
               &quot;{preventOrphans(question)}&quot;
             </p>
           </div>
@@ -108,21 +108,21 @@ export default function AIInterpretationView() {
       </div>
 
       {/* I. Overview Section */}
-      <section className="space-y-3">
-        <div className="border-b border-[var(--border-main)] pb-2">
-          <h3 className="font-serif text-lg text-[var(--text-main)] font-normal tracking-wide">
+      <section className="bg-[var(--bg-card)] p-6 md:p-7 rounded-xl border-2 border-[var(--border-main)] shadow-[4px_4px_0px_var(--border-main)] space-y-3">
+        <div className="border-b-2 border-[var(--border-main)] pb-2.5">
+          <h3 className="font-serif text-lg md:text-xl text-[var(--text-main)] font-bold tracking-wide">
             I. Bức Tranh Năng Lượng Tổng Thể
           </h3>
         </div>
-        <p className="text-sm md:text-base text-[var(--text-main)] leading-relaxed font-light pl-1 pt-1 [text-wrap:pretty]">
+        <p className="text-sm md:text-base text-[var(--text-main)] leading-relaxed font-light pt-1 [text-wrap:pretty]">
           {interpretation.overview}
         </p>
       </section>
 
       {/* II. Detailed Position Breakdown */}
       <section className="space-y-4">
-        <div className="border-b border-[var(--border-main)] pb-2">
-          <h3 className="font-serif text-lg text-[var(--text-main)] font-normal tracking-wide">
+        <div className="border-b-2 border-[var(--border-main)] pb-2.5">
+          <h3 className="font-serif text-lg md:text-xl text-[var(--text-main)] font-bold tracking-wide">
             II. Diễn Giải Chi Tiết Vị Trí Lá Bài
           </h3>
         </div>
@@ -131,14 +131,14 @@ export default function AIInterpretationView() {
           {interpretation.cardsBreakdown.map((item, idx) => (
             <div
               key={idx}
-              className="bg-[var(--bg-card)] p-5 rounded-xl border border-[var(--border-main)] shadow-sm space-y-2"
+              className="bg-[var(--bg-card)] p-6 rounded-xl border-2 border-[var(--border-main)] shadow-[4px_4px_0px_var(--border-main)] space-y-2.5"
             >
-              <div className="flex items-center justify-between border-b border-[var(--border-main)] pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-sans font-medium uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--border-main)]">
+              <div className="flex items-center justify-between border-b-1.5 border-[var(--border-main)] pb-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--accent)] text-white border border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)]">
                     {item.positionName}
                   </span>
-                  <span className="font-serif text-sm font-medium text-[var(--text-main)]">
+                  <span className="font-serif text-base font-bold text-[var(--text-main)]">
                     {item.cardName}
                   </span>
                 </div>
@@ -152,28 +152,28 @@ export default function AIInterpretationView() {
       </section>
 
       {/* III. Core Advice */}
-      <section className="space-y-3">
-        <div className="border-b border-[var(--border-main)] pb-2">
-          <h3 className="font-serif text-lg text-[var(--text-main)] font-normal tracking-wide">
+      <section className="bg-[var(--bg-card)] p-6 md:p-7 rounded-xl border-2 border-[var(--border-main)] shadow-[4px_4px_0px_var(--border-main)] space-y-3">
+        <div className="border-b-2 border-[var(--border-main)] pb-2.5">
+          <h3 className="font-serif text-lg md:text-xl text-[var(--text-main)] font-bold tracking-wide">
             III. Lời Khuyên Cốt Lõi
           </h3>
         </div>
-        <p className="text-sm md:text-base text-[var(--text-main)] leading-relaxed font-light pl-1 pt-1 [text-wrap:pretty]">
+        <p className="text-sm md:text-base text-[var(--text-main)] leading-relaxed font-light pt-1 [text-wrap:pretty]">
           {interpretation.holisticAdvice}
         </p>
       </section>
 
       {/* IV. Recommended Action Steps */}
-      <section className="space-y-3">
-        <div className="border-b border-[var(--border-main)] pb-2">
-          <h3 className="font-serif text-lg text-[var(--text-main)] font-normal tracking-wide">
+      <section className="bg-[var(--bg-card)] p-6 md:p-7 rounded-xl border-2 border-[var(--border-main)] shadow-[4px_4px_0px_var(--border-main)] space-y-3">
+        <div className="border-b-2 border-[var(--border-main)] pb-2.5">
+          <h3 className="font-serif text-lg md:text-xl text-[var(--text-main)] font-bold tracking-wide">
             IV. Hành Động Đề Xuất
           </h3>
         </div>
-        <ul className="space-y-2 pt-1 pl-1">
+        <ul className="space-y-2.5 pt-1">
           {interpretation.actionSteps?.map((step, sIdx) => (
-            <li key={sIdx} className="flex items-start gap-2.5 text-sm md:text-base text-[var(--text-main)] font-light leading-relaxed">
-              <span className="text-[var(--accent)] font-serif font-bold text-sm select-none mt-0.5">•</span>
+            <li key={sIdx} className="flex items-start gap-3 text-sm md:text-base text-[var(--text-main)] font-light leading-relaxed">
+              <span className="text-[var(--accent)] font-serif font-bold text-base select-none mt-0.5">•</span>
               <span className="[text-wrap:pretty]">{step}</span>
             </li>
           ))}
@@ -181,8 +181,8 @@ export default function AIInterpretationView() {
       </section>
 
       {/* Cosmic Mantra Quote */}
-      <div className="text-center p-6 md:p-8 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] space-y-2 shadow-sm">
-        <p className="font-serif italic text-sm md:text-base text-[var(--text-main)] font-light leading-relaxed max-w-xl mx-auto [text-wrap:balance] [text-wrap:pretty]">
+      <div className="text-center p-6 md:p-8 rounded-xl bg-[var(--bg-subtle)] border-2 border-[var(--border-main)] shadow-[4px_4px_0px_var(--border-main)] space-y-2">
+        <p className="font-serif italic text-sm md:text-base text-[var(--text-main)] font-semibold leading-relaxed max-w-xl mx-auto [text-wrap:balance] [text-wrap:pretty]">
           &quot;{preventOrphans(interpretation.cosmicQuote)}&quot;
         </p>
       </div>
@@ -194,7 +194,7 @@ export default function AIInterpretationView() {
       <div className="flex items-center justify-center pt-4">
         <button
           onClick={resetReading}
-          className="px-6 py-3 rounded-lg bg-[var(--accent)] text-white font-medium text-xs uppercase tracking-wider hover:opacity-90 transition-all shadow-sm cursor-pointer"
+          className="px-6 py-3.5 rounded-xl bg-[var(--accent)] text-[#121110] font-mono font-bold text-xs uppercase tracking-wider border-2 border-[var(--border-main)] shadow-[4px_4px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_var(--border-main)] transition-all cursor-pointer"
         >
           <span>Tạo bàn bài mới</span>
         </button>

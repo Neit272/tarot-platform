@@ -79,30 +79,30 @@ export default function QuestionForm() {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
-      className="w-full max-w-2xl mx-auto px-4 py-4"
+      className="w-full max-w-2xl mx-auto px-2 py-4"
     >
       {/* Editorial Header */}
-      <div className="text-center mb-8 space-y-2">
-        <span className="text-[11px] font-sans font-medium tracking-wide uppercase px-3 py-1 rounded-full bg-[var(--bg-subtle)] text-[var(--accent)] border border-[var(--border-main)]">
-          Tự tay chọn bài
+      <div className="text-center mb-8 space-y-2.5">
+        <span className="text-[11px] font-mono font-semibold tracking-widest uppercase px-3 py-1 rounded bg-[var(--bg-subtle)] text-[var(--accent)] border-1.5 border-[var(--border-main)] shadow-[2px_2px_0px_var(--border-main)]">
+          01 // TỰ TAY CHỌN BÀI
         </span>
 
-        <h2 className="font-serif text-3xl md:text-4xl font-normal text-[var(--text-main)] tracking-wide pt-1">
+        <h2 className="font-serif text-3xl md:text-5xl font-bold text-[var(--text-main)] tracking-tight pt-2">
           Lật bài, mở bài.
         </h2>
 
         <p className="text-xs md:text-sm text-[var(--text-muted)] font-light max-w-md mx-auto leading-relaxed [text-wrap:balance]">
-          Lắng nghe tiếng nói nội tâm và nhận góc nhìn sâu sắc cho những băn khoăn trên hành trình của bạn.
+          Lắng nghe tiếng nói nội tâm và nhận góc nhìn sâu sắc cho những băn khoăn trên hành trình của ngươi.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6 bg-[var(--bg-card)] p-6 md:p-7 rounded-xl border border-[var(--border-main)] shadow-sm">
+      <form onSubmit={handleSubmit} className="space-y-6 bg-[var(--bg-card)] p-6 md:p-8 rounded-xl border-2 border-[var(--border-main)] shadow-[5px_5px_0px_var(--border-main)]">
         {/* 01. Expanded Topic Selection */}
         <div>
-          <label className="block text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
+          <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--text-main)] mb-3">
             01. Lĩnh vực quan tâm
           </label>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {TOPICS.map((t) => {
               const isSelected = topic === t.id;
               return (
@@ -110,11 +110,10 @@ export default function QuestionForm() {
                   key={t.id}
                   type="button"
                   onClick={() => setTopic(t.id)}
-                  className={`flex items-center justify-center px-3 py-2 rounded-lg text-xs font-sans transition-all border ${
-                    isSelected
-                      ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-medium shadow-sm'
-                      : 'bg-[var(--bg-subtle)] border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
-                  }`}
+                  className={`flex items-center justify-center px-3 py-2.5 rounded-lg text-xs font-mono font-medium transition-all border-1.5 cursor-pointer ${isSelected
+                      ? 'bg-[var(--accent)] text-white border-[var(--border-main)] shadow-[3px_3px_0px_var(--border-main)] translate-x-[-1px] translate-y-[-1px]'
+                      : 'bg-[var(--bg-subtle)] border-[var(--border-main)] text-[var(--text-main)] hover:shadow-[2px_2px_0px_var(--border-main)]'
+                    }`}
                 >
                   <span>{t.label}</span>
                 </button>
@@ -125,10 +124,10 @@ export default function QuestionForm() {
 
         {/* 02. Spread Type Selection */}
         <div>
-          <label className="block text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
+          <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--text-main)] mb-3">
             02. Số lá trải bài
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {(Object.keys(SPREADS) as SpreadType[]).map((st) => {
               const config = SPREADS[st];
               const isSelected = spreadType === st;
@@ -136,18 +135,17 @@ export default function QuestionForm() {
                 <div
                   key={st}
                   onClick={() => setSpreadType(st)}
-                  className={`cursor-pointer p-3.5 rounded-lg border transition-all flex flex-col justify-between ${
-                    isSelected
-                      ? 'bg-[var(--bg-subtle)] border-[var(--accent)] text-[var(--text-main)] font-medium'
-                      : 'bg-[var(--bg-card)] border-[var(--border-main)] text-[var(--text-muted)] hover:border-[var(--border-hover)]'
-                  }`}
+                  className={`cursor-pointer p-4 rounded-lg border-1.5 transition-all flex flex-col justify-between ${isSelected
+                      ? 'bg-[var(--bg-subtle)] border-[var(--border-main)] shadow-[3.5px_3.5px_0px_var(--border-main)] text-[var(--text-main)]'
+                      : 'bg-[var(--bg-card)] border-[var(--border-main)] text-[var(--text-muted)] hover:shadow-[2px_2px_0px_var(--border-main)]'
+                    }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-serif text-xs text-[var(--text-main)] font-medium">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="font-serif text-sm text-[var(--text-main)] font-bold">
                         {config.nameVi}
                       </span>
-                      <span className="text-[10px] font-sans text-[var(--text-subtle)]">
+                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--border-main)]">
                         {config.cardCount} lá
                       </span>
                     </div>
@@ -161,17 +159,17 @@ export default function QuestionForm() {
           </div>
         </div>
 
-        {/* 03. Dynamic Participants List with Precise Days-in-Month Logic */}
+        {/* 03. Dynamic Participants List */}
         <div>
-          <div className="flex items-center justify-between mb-2.5">
-            <label className="text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
-              03. Thông tin người đọc bài và Nhân vật liên quan
+          <div className="flex items-center justify-between mb-3">
+            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--text-main)]">
+              03. Thông tin người đọc bài & Nhân vật
             </label>
 
             <button
               type="button"
               onClick={addParticipant}
-              className="text-[11px] font-sans text-[var(--accent)] hover:underline cursor-pointer"
+              className="text-[11px] font-mono font-bold text-[var(--accent)] hover:underline cursor-pointer"
             >
               + Thêm người
             </button>
@@ -184,10 +182,10 @@ export default function QuestionForm() {
               return (
                 <div
                   key={p.id}
-                  className="p-3.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-main)] space-y-2.5 relative"
+                  className="p-4 rounded-lg bg-[var(--bg-subtle)] border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] space-y-3 relative"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-sans font-medium uppercase tracking-wider text-[var(--accent)]">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
                       {idx === 0 ? 'Người 1 (Mặc định: Người hỏi)' : `Người ${idx + 1}`}
                     </span>
 
@@ -195,7 +193,7 @@ export default function QuestionForm() {
                       <button
                         type="button"
                         onClick={() => removeParticipant(p.id)}
-                        className="text-[var(--text-subtle)] hover:text-red-500 transition-colors text-[11px]"
+                        className="text-[var(--text-muted)] hover:text-red-500 transition-colors text-[11px] font-mono font-bold"
                         title="Xóa người này"
                       >
                         Xóa
@@ -203,21 +201,21 @@ export default function QuestionForm() {
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
                     {/* Name */}
                     <input
                       type="text"
                       value={p.name}
                       onChange={(e) => updateParticipant(p.id, { name: e.target.value })}
                       placeholder="Tên"
-                      className="px-3 py-1.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-main)] text-[var(--text-main)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--accent)] text-xs font-sans sm:col-span-1"
+                      className="px-3 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] placeholder-[var(--text-subtle)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-xs font-mono sm:col-span-1"
                     />
 
-                    {/* Day Select (Dynamically restricted by month & year) */}
+                    {/* Day Select */}
                     <select
                       value={p.dobDay || ''}
                       onChange={(e) => updateParticipant(p.id, { dobDay: e.target.value })}
-                      className="px-2 py-1.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)] text-xs font-sans"
+                      className="px-2 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-xs font-mono"
                     >
                       <option value="">Ngày</option>
                       {[...Array(maxDays)].map((_, dIdx) => (
@@ -231,7 +229,7 @@ export default function QuestionForm() {
                     <select
                       value={p.dobMonth || ''}
                       onChange={(e) => handleMonthChange(p.id, e.target.value, p.dobYear, p.dobDay)}
-                      className="px-2 py-1.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)] text-xs font-sans"
+                      className="px-2 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-xs font-mono"
                     >
                       <option value="">Tháng</option>
                       {[...Array(12)].map((_, mIdx) => (
@@ -245,7 +243,7 @@ export default function QuestionForm() {
                     <select
                       value={p.dobYear || ''}
                       onChange={(e) => handleYearChange(p.id, e.target.value, p.dobMonth, p.dobDay)}
-                      className="px-2 py-1.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)] text-xs font-sans"
+                      className="px-2 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-xs font-mono"
                     >
                       <option value="">Năm</option>
                       {YEARS.map((yr) => (
@@ -262,11 +260,10 @@ export default function QuestionForm() {
                       disabled={idx === 0}
                       onChange={(e) => updateParticipant(p.id, { role: e.target.value })}
                       placeholder="Vai trò"
-                      className={`px-3 py-1.5 rounded-md border text-xs font-sans sm:col-span-1 ${
-                        idx === 0
+                      className={`px-3 py-2 rounded-md border-1.5 text-xs font-mono sm:col-span-1 ${idx === 0
                           ? 'bg-[var(--bg-subtle)] border-[var(--border-main)] text-[var(--text-muted)] cursor-not-allowed'
-                          : 'bg-[var(--bg-card)] border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)]'
-                      }`}
+                          : 'bg-[var(--bg-card)] border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)]'
+                        }`}
                     />
                   </div>
                 </div>
@@ -275,10 +272,10 @@ export default function QuestionForm() {
           </div>
         </div>
 
-        {/* 04. Question Text Area (Custom Web App UI Validation) */}
-        <div className="space-y-2">
+        {/* 04. Question Text Area */}
+        <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <label className="block text-[11px] font-sans uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--text-main)]">
               04. Câu hỏi Tarot <span className="text-red-500">*</span>
             </label>
           </div>
@@ -287,9 +284,9 @@ export default function QuestionForm() {
             <motion.div
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-sans font-medium flex items-center justify-between"
+              className="p-3.5 rounded-lg bg-red-500/10 border-1.5 border-red-500 text-red-600 dark:text-red-400 text-xs font-mono font-bold flex items-center justify-between shadow-[2px_2px_0px_#ef4444]"
             >
-              <span>Vui lòng nhập câu hỏi trước khi bắt đầu xào bài.</span>
+              <span>Ngươi chưa nhập câu hỏi! Hãy điền điều thắc mắc trước khi Tinh Vân Tiên Sinh khởi tạo xào bài.</span>
             </motion.div>
           )}
 
@@ -299,20 +296,19 @@ export default function QuestionForm() {
               setQuestion(e.target.value);
               if (e.target.value.trim()) setHasError(false);
             }}
-            placeholder="Hãy nhập câu hỏi bạn đang băn khoăn (bắt buộc)..."
+            placeholder="Hãy nhập điều ngươi đang băn khoăn (bắt buộc)..."
             rows={3}
-            className={`w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg-subtle)] border text-[var(--text-main)] placeholder-[var(--text-subtle)] focus:outline-none text-xs font-sans transition-all resize-none leading-relaxed ${
-              hasError
-                ? 'border-red-500/70 focus:border-red-500 ring-1 ring-red-500/30'
-                : 'border-[var(--border-main)] focus:border-[var(--accent)]'
-            }`}
+            className={`w-full px-4 py-3 rounded-lg bg-[var(--bg-subtle)] border-1.5 text-[var(--text-main)] placeholder-[var(--text-subtle)] focus:outline-none text-xs font-mono transition-all resize-none leading-relaxed ${hasError
+                ? 'border-red-500 focus:shadow-[3px_3px_0px_#ef4444]'
+                : 'border-[var(--border-main)] focus:shadow-[3px_3px_0px_var(--border-main)]'
+              }`}
           />
         </div>
 
-        {/* Submit Button */}
+        {/* Neo-Brutalist Submit Button */}
         <button
           type="submit"
-          className="w-full py-3.5 rounded-lg bg-[var(--accent)] text-white font-medium text-xs tracking-wider uppercase hover:opacity-90 transition-all flex items-center justify-center cursor-pointer shadow-sm"
+          className="w-full py-4 rounded-xl bg-[var(--accent)] text-[#121110] font-mono font-bold text-xs tracking-wider uppercase border-2 border-[var(--border-main)] shadow-[4px_4px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_var(--border-main)] transition-all flex items-center justify-center cursor-pointer"
         >
           <span>Bắt đầu xào bài</span>
         </button>

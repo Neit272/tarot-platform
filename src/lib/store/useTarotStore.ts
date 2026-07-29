@@ -239,14 +239,14 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
       });
 
       if (!response.ok) {
-        throw new Error('Không thể kết nối với AI Tarot Master.');
+        throw new Error('Tinh Vân Tiên Sinh chưa thể kết nối năng lượng lúc này.');
       }
 
       const data: AIInterpretation = await response.json();
       set({ interpretation: data, isInterpreting: false });
     } catch (err: any) {
       set({ 
-        interpretationError: err.message || 'Có lỗi xảy ra khi giải bài.', 
+        interpretationError: err.message || 'Tinh Vân Tiên Sinh chưa thể bốc quẻ cho ngươi do gián đoạn năng lượng vũ trụ.', 
         isInterpreting: false 
       });
     }
@@ -286,14 +286,14 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
       });
 
       if (!response.ok) {
-        throw new Error('Không thể kết nối với Tarot Master.');
+        throw new Error('Tinh Vân Tiên Sinh gián đoạn kết nối vũ trụ.');
       }
 
       const data = await response.json();
       const assistantMsg: ChatMessage = {
         id: String(Date.now() + 1),
         role: 'assistant',
-        content: data.reply || 'Xin lỗi, tôi chưa thể giải đáp lúc này.',
+        content: data.reply || 'Ta chưa thể giải đáp câu hỏi này lúc này. Ngươi hãy thử lại sau nhé.',
         timestamp: Date.now(),
       };
 
@@ -303,7 +303,7 @@ export const useTarotStore = create<TarotStoreState>((set, get) => ({
       });
     } catch (err: any) {
       set({
-        chatError: err.message || 'Có lỗi xảy ra khi gửi tin nhắn.',
+        chatError: err.message || 'Tinh Vân Tiên Sinh gặp gián đoạn năng lượng khi tiếp nhận lời nhắn của ngươi.',
         isChatLoading: false
       });
     }

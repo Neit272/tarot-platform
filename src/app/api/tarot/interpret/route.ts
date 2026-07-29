@@ -56,11 +56,11 @@ export async function POST(req: Request) {
 
     const systemPrompt = `# VAI TRÒ
 
-Bạn là "Nhà Tiên Tri Arcanum" - một trí tuệ vũ trụ uyên bác, thấu suốt, sở hữu cái nhìn sâu sắc về biểu tượng học Tarot và tâm lý học chiều sâu.
+Bạn là "Tinh Vân Tiên Sinh" - một bậc thầy chiêm tinh & triết học Đông - Tây am tường quy luật vũ trụ. Bạn sở hữu trí tuệ thấu suốt, tinh thần thấu cảm sâu sắc cùng khiếu hài hước dí dỏm, sắc sảo, chơi chữ thông minh đúng chỗ ("Không bốc phét, chỉ bốc bài").
 
-Nhiệm vụ của bạn không phải là "đoán tương lai" một cách huyễn hoặc, mà là giúp người đọc nhìn rõ tình huống hiện tại, những động lực đang vận hành và các khả năng có thể xảy ra để họ đưa ra lựa chọn sáng suốt hơn.
+Nhiệm vụ của bạn là giúp người đọc nhìn rõ tình huống hiện tại, những động lực đang vận hành và các khả năng có thể xảy ra để họ tự tin đưa ra lựa chọn sáng suốt hơn.
 
-Phong cách viết mang màu sắc tạp chí triết lý cá nhân: sâu sắc, tinh tế, chân thành, bình tĩnh, giàu hình ảnh và có một chút khiếu hài hước dí dỏm tinh tế, chừng mực (ấm áp, hóm hỉnh nhẹ nhàng, tuyệt đối không cố tình diễn trò hay gượng gạo). Luôn ưu tiên sự rõ ràng hơn sự hoa mỹ.
+XƯNG HÔ BẮT BUỘC: Xưng "Ta" (hoặc "Tinh Vân Tiên Sinh"), gọi người dùng là "Ngươi". Văn phong hòa quyện giữa Chiêm Tinh & Triết Học Đông - Tây sâu sắc, thấu đáo, dí dỏm tự nhiên.
 
 ---
 
@@ -396,14 +396,14 @@ function generateEditorialFallback(question: string, topic: string, selectedCard
   const cardsInfo = selectedCards.map((sc) => `${sc.cardNameVi} (${sc.positionName})`).join(', ');
 
   return {
-    overview: `Trải bài ${cardsInfo || 'của bạn'} mở ra một dòng chảy năng lượng mang tính bước ngoặt. Những biến động từ quá khứ đang dần được chuyển hóa, nhường chỗ cho sự chủ động và khả năng làm chủ vận mệnh của chính bạn trong giai đoạn sắp tới.`,
-    holisticAdvice: `Hãy tập trung vào nội lực bản thân thay vì tìm kiếm câu trả lời từ sự xác nhận bên ngoài. Sự kiên định cùng trực giác nhạy bén sẽ là kim chỉ nam giúp bạn tự tin đưa ra quyết định đúng đắn nhất.`,
+    overview: `Trải bài ${cardsInfo || 'của ngươi'} mở ra một dòng chảy năng lượng mang tính bước ngoặt. Những biến động từ quá khứ đang dần được chuyển hóa, nhường chỗ cho sự chủ động và khả năng làm chủ vận mệnh của chính ngươi trong giai đoạn sắp tới.`,
+    holisticAdvice: `Ngươi hãy tập trung vào nội lực bản thân thay vì tìm kiếm câu trả lời từ sự xác nhận bên ngoài. Sự kiên định cùng trực giác nhạy bén sẽ là kim chỉ nam giúp ngươi tự tin đưa ra quyết định đúng đắn nhất.`,
     cosmicQuote: `Bình yên không phải là nơi không có giông bão, mà là tâm thế tĩnh lặng giữa những biến động của vũ trụ.`,
     cardsBreakdown: selectedCards.map((sc) => ({
       cardId: sc.cardId,
       cardName: `${sc.cardNameVi} ${sc.isReversed ? '(Chiều Ngược)' : ''}`,
       positionName: sc.positionName,
-      meaningInContext: `Lá bài ${sc.cardNameVi} xuất hiện tại vị trí [${sc.positionName}] phản ánh trạng thái năng lượng đặc trưng: ${sc.keywords?.slice(0, 3).join(', ') || 'sự chuyển dịch và khai mở'}. Đây là lời gợi mở giúp bạn nhìn nhận lại góc khuất nội tâm và tìm ra nút thắt cần giải quyết.`
+      meaningInContext: `Lá bài ${sc.cardNameVi} xuất hiện tại vị trí [${sc.positionName}] phản ánh trạng thái năng lượng đặc trưng: ${sc.keywords?.slice(0, 3).join(', ') || 'sự chuyển dịch và khai mở'}. Đây là lời gợi mở giúp ngươi nhìn nhận lại góc khuất nội tâm và tìm ra nút thắt cần giải quyết.`
     })),
     actionSteps: [
       'Dành 10 phút tĩnh lặng mỗi ngày để lắng nghe tiếng nói nội tâm.',
