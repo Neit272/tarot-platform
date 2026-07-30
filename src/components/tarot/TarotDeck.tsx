@@ -159,19 +159,19 @@ export default function TarotDeck() {
   return (
     <div className="w-full flex flex-col items-center justify-center py-2 px-2 max-w-5xl mx-auto select-none gap-y-5 sm:gap-y-6">
       {/* Header Info */}
-      <div className="text-center max-w-lg space-y-1.5 px-2">
-        <span className="text-[10px] sm:text-[11px] font-sans font-medium tracking-wide uppercase px-3 py-0.5 rounded-full bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--border-main)]">
-          {isAllChosen ? 'Bàn bài của bạn' : 'Khu vực xào & chọn bài'}
+      <div className="text-center max-w-lg space-y-2 px-2">
+        <span className="text-[10px] sm:text-[11px] font-sans font-bold tracking-wider uppercase px-3.5 py-1 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] shadow-[2px_2px_0px_var(--border-main)] inline-block">
+          {isAllChosen ? '01 // BÀN BÀI CỦA BẠN' : '01 // KHU VỰC XÀO & CHỌN BÀI'}
         </span>
 
-        <h3 className="font-serif text-xl sm:text-2xl font-normal text-[var(--text-main)] tracking-wide pt-0.5">
+        <h3 className="font-serif text-2xl sm:text-4xl font-bold text-[var(--text-main)] tracking-wide pt-1">
           {isAllChosen ? 'Mở từng lá bài' : 'Rút bài chiêm nghiệm'}
         </h3>
 
-        <p className="text-xs text-[var(--text-muted)] font-light leading-relaxed">
+        <p className="text-xs sm:text-sm text-[var(--text-muted)] font-sans font-medium leading-relaxed">
           {!isAllChosen ? (
             <span>
-              Hãy chọn thêm <strong className="text-[var(--accent)] font-medium">{targetCount - currentCount}</strong> lá bài từ dải 78 lá bài bên dưới.
+              Hãy chọn thêm <strong className="text-[var(--accent)] font-bold">{targetCount - currentCount}</strong> lá bài từ dải 78 lá bài bên dưới.
             </span>
           ) : (
             <span>Bấm vào từng lá bài để lật ngửa trước khi xem thông điệp.</span>
@@ -185,12 +185,12 @@ export default function TarotDeck() {
               <button
                 onClick={shuffleDeck}
                 disabled={isShuffling || currentCount > 0}
-                className="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-lg bg-[var(--accent)] text-[#121110] font-mono font-bold border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 transition-all text-xs uppercase tracking-wider disabled:opacity-40 cursor-pointer"
+                className="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-lg bg-[var(--accent)] text-[#121110] font-sans font-bold border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 transition-all text-xs uppercase tracking-wider disabled:opacity-40 cursor-pointer"
               >
                 <span>{isShuffling ? 'Đang xào bài...' : 'Bắt đầu xào bài'}</span>
               </button>
 
-              <span className="text-xs font-mono font-bold text-[var(--text-main)] border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] px-3 py-2 sm:px-3.5 sm:py-2 rounded-lg bg-[var(--bg-card)]">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[var(--text-main)] border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] px-3 py-2 sm:px-3.5 sm:py-2 rounded-lg bg-[var(--bg-card)]">
                 Đã chọn {currentCount} / {targetCount} lá
               </span>
             </>
@@ -201,7 +201,7 @@ export default function TarotDeck() {
               {!allFlipped && (
                 <button
                   onClick={flipAllCards}
-                  className="px-4 py-2.5 rounded-lg bg-[var(--bg-subtle)] border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] text-[var(--text-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_var(--border-main)] transition-all text-xs font-mono font-bold cursor-pointer"
+                  className="px-4 py-2.5 rounded-lg bg-[var(--bg-subtle)] border-1.5 border-[var(--border-main)] shadow-[2.5px_2.5px_0px_var(--border-main)] text-[var(--text-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3.5px_3.5px_0px_var(--border-main)] transition-all text-xs font-sans font-bold uppercase tracking-wider cursor-pointer"
                 >
                   <span>Lật tất cả</span>
                 </button>
@@ -212,7 +212,7 @@ export default function TarotDeck() {
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   onClick={fetchAIInterpretation}
-                  className="px-5 py-3 rounded-lg bg-[var(--accent)] text-[#121110] font-mono font-bold border-2 border-[var(--border-main)] shadow-[3.5px_3.5px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4.5px_4.5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 transition-all text-xs tracking-wider uppercase cursor-pointer"
+                  className="px-5 py-3 rounded-lg bg-[var(--accent)] text-[#121110] font-sans font-bold border-2 border-[var(--border-main)] shadow-[3.5px_3.5px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4.5px_4.5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 transition-all text-xs tracking-wider uppercase cursor-pointer"
                 >
                   <span>Xem thông điệp</span>
                 </motion.button>
@@ -243,7 +243,7 @@ export default function TarotDeck() {
               className="flex flex-col items-center w-full min-h-[240px] sm:min-h-[280px] md:min-h-[320px] justify-start"
             >
               {/* Position Badge */}
-              <span className="mb-2 text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-wider px-3 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--accent)] border border-[var(--border-main)] whitespace-nowrap">
+              <span className="mb-2 text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider px-3 py-0.5 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)] whitespace-nowrap">
                 {pos.nameVi}
               </span>
 

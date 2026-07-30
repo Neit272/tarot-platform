@@ -1,12 +1,19 @@
 'use client';
 
-import { Cinzel, Plus_Jakarta_Sans } from 'next/font/google';
+import { Playfair_Display, Be_Vietnam_Pro, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { useTarotStore } from '@/lib/store/useTarotStore';
 
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  variable: '--font-cinzel',
+const playfair = Playfair_Display({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-serif-display',
+  display: 'swap',
+});
+
+const beVietnam = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-body-vietnam',
   display: 'swap',
 });
 
@@ -27,7 +34,7 @@ export default function RootLayout({
     <html 
       lang="vi" 
       suppressHydrationWarning 
-      className={`${cinzel.variable} ${jakarta.variable} ${theme}`}
+      className={`${playfair.variable} ${beVietnam.variable} ${jakarta.variable} ${theme}`}
     >
       <head>
         <title>Tinh Vân Tarot - Không Bốc Phét, Chỉ Bốc Bài!</title>

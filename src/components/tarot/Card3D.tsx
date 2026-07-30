@@ -78,7 +78,7 @@ export default function Card3D({
     <div className={`flex flex-col items-center select-none ${className}`}>
       {/* Minimal Position Badge */}
       {positionLabel && (
-        <span className="mb-2 text-[10px] font-mono font-bold tracking-wider uppercase px-3 py-1 rounded bg-[var(--bg-subtle)] text-[var(--text-main)] border-1.5 border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)] whitespace-nowrap">
+        <span className="mb-2 text-[10px] font-sans font-bold tracking-wider uppercase px-3 py-1 rounded bg-[var(--bg-subtle)] text-[var(--text-main)] border-1.5 border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)] whitespace-nowrap">
           {positionLabel}
         </span>
       )}

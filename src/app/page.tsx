@@ -19,7 +19,7 @@ export default function Home() {
           <span className="font-serif font-bold text-base sm:text-xl text-[var(--text-main)] tracking-wider uppercase whitespace-nowrap">
             Tinh Vân Tarot
           </span>
-          <span className="hidden sm:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-main)] text-[var(--text-main)] font-semibold shadow-[1.5px_1.5px_0px_var(--border-main)]">
+          <span className="hidden sm:inline-block text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)]">
             Tinh Vân Tiên Sinh
           </span>
         </div>
@@ -30,7 +30,7 @@ export default function Home() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle Light/Dark Theme"
-            className="px-2.5 py-1.5 sm:px-3 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] text-[11px] sm:text-xs font-mono font-medium shadow-[2px_2px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--border-main)] transition-all cursor-pointer whitespace-nowrap"
+            className="px-2.5 py-1.5 sm:px-3 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] text-[11px] sm:text-xs font-sans font-bold shadow-[2px_2px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--border-main)] transition-all cursor-pointer whitespace-nowrap"
           >
             {theme === 'dark' ? '🌙 Tối' : '☀️ Sáng'}
           </button>
@@ -39,7 +39,7 @@ export default function Home() {
           {step !== 'QUESTION' && (
             <button
               onClick={resetReading}
-              className="px-2.5 py-1.5 sm:px-3.5 rounded-md bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] text-[11px] sm:text-xs font-mono font-bold uppercase shadow-[2px_2px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--border-main)] transition-all cursor-pointer whitespace-nowrap"
+              className="px-2.5 py-1.5 sm:px-3.5 rounded-md bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider shadow-[2px_2px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--border-main)] transition-all cursor-pointer whitespace-nowrap"
             >
               Đặt lại
             </button>
@@ -53,7 +53,7 @@ export default function Home() {
       </main>
 
       {/* Editorial Neo-Brutalist Footer */}
-      <footer className="py-4 border-t-2 border-[var(--border-main)] text-center text-xs text-[var(--text-muted)] font-mono uppercase tracking-widest">
+      <footer className="py-4 border-t-2 border-[var(--border-main)] text-center text-xs text-[var(--text-muted)] font-sans font-bold uppercase tracking-wider">
         <p>Tinh Vân Tarot. Không bốc phét, chỉ bốc bài.</p>
       </footer>
     </div>
