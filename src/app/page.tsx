@@ -11,37 +11,37 @@ export default function Home() {
   return (
     <div className="flex-1 flex flex-col justify-between max-w-4xl w-full mx-auto px-4 py-4">
       {/* Neo-Brutalist & Editorial Header */}
-      <header className="flex items-center justify-between py-4 border-b-2 border-[var(--border-main)] mb-6">
+      <header className="flex items-center justify-between py-3 sm:py-4 border-b-2 border-[var(--border-main)] mb-4 sm:mb-6">
         <div 
           onClick={resetReading} 
-          className="flex items-center gap-2.5 cursor-pointer group"
+          className="flex items-center gap-2 cursor-pointer group"
         >
-          <span className="font-serif font-bold text-lg md:text-xl text-[var(--text-main)] tracking-wider uppercase">
+          <span className="font-serif font-bold text-base sm:text-xl text-[var(--text-main)] tracking-wider uppercase whitespace-nowrap">
             Tinh Vân Tarot
           </span>
-          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-main)] text-[var(--text-main)] font-semibold shadow-[1.5px_1.5px_0px_var(--border-main)]">
+          <span className="hidden sm:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-main)] text-[var(--text-main)] font-semibold shadow-[1.5px_1.5px_0px_var(--border-main)]">
             Tinh Vân Tiên Sinh
           </span>
         </div>
 
         {/* Header Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {/* Light / Dark Mode Toggle Button */}
           <button
             onClick={toggleTheme}
             aria-label="Toggle Light/Dark Theme"
-            className="px-3 py-1.5 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] text-xs font-mono font-medium shadow-[2px_2px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--border-main)] transition-all cursor-pointer"
+            className="px-2.5 py-1.5 sm:px-3 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] text-[11px] sm:text-xs font-mono font-medium shadow-[2px_2px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--border-main)] transition-all cursor-pointer whitespace-nowrap"
           >
-            {theme === 'dark' ? 'Giao diện Tối' : 'Giao diện Sáng'}
+            {theme === 'dark' ? '🌙 Tối' : '☀️ Sáng'}
           </button>
 
           {/* Reset Button */}
           {step !== 'QUESTION' && (
             <button
               onClick={resetReading}
-              className="px-3.5 py-1.5 rounded-md bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] text-xs font-mono font-bold uppercase shadow-[2px_2px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--border-main)] transition-all cursor-pointer"
+              className="px-2.5 py-1.5 sm:px-3.5 rounded-md bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] text-[11px] sm:text-xs font-mono font-bold uppercase shadow-[2px_2px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--border-main)] transition-all cursor-pointer whitespace-nowrap"
             >
-              Bắt đầu lại
+              Đặt lại
             </button>
           )}
         </div>

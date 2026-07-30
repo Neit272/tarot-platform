@@ -134,11 +134,11 @@ export default function AIInterpretationView() {
               className="bg-[var(--bg-card)] p-6 rounded-xl border-2 border-[var(--border-main)] shadow-[4px_4px_0px_var(--border-main)] space-y-2.5"
             >
               <div className="flex items-center justify-between border-b-1.5 border-[var(--border-main)] pb-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--accent)] text-white border border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--accent)] text-[#121110] border border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)]">
                     {item.positionName}
                   </span>
-                  <span className="font-serif text-base font-bold text-[var(--text-main)]">
+                  <span className="font-serif text-sm sm:text-base font-bold text-[var(--text-main)]">
                     {item.cardName}
                   </span>
                 </div>

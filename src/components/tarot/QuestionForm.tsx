@@ -211,47 +211,50 @@ export default function QuestionForm() {
                       className="px-3 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] placeholder-[var(--text-subtle)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-xs font-mono sm:col-span-1"
                     />
 
-                    {/* Day Select */}
-                    <select
-                      value={p.dobDay || ''}
-                      onChange={(e) => updateParticipant(p.id, { dobDay: e.target.value })}
-                      className="px-2 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-xs font-mono"
-                    >
-                      <option value="">Ngày</option>
-                      {[...Array(maxDays)].map((_, dIdx) => (
-                        <option key={dIdx + 1} value={String(dIdx + 1)}>
-                          {dIdx + 1}
-                        </option>
-                      ))}
-                    </select>
+                    {/* DOB Selects Group (3-cols on mobile, 3-cols on desktop) */}
+                    <div className="grid grid-cols-3 gap-1.5 sm:col-span-3">
+                      {/* Day Select */}
+                      <select
+                        value={p.dobDay || ''}
+                        onChange={(e) => updateParticipant(p.id, { dobDay: e.target.value })}
+                        className="px-1.5 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-[11px] sm:text-xs font-mono"
+                      >
+                        <option value="">Ngày</option>
+                        {[...Array(maxDays)].map((_, dIdx) => (
+                          <option key={dIdx + 1} value={String(dIdx + 1)}>
+                            {dIdx + 1}
+                          </option>
+                        ))}
+                      </select>
 
-                    {/* Month Select */}
-                    <select
-                      value={p.dobMonth || ''}
-                      onChange={(e) => handleMonthChange(p.id, e.target.value, p.dobYear, p.dobDay)}
-                      className="px-2 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-xs font-mono"
-                    >
-                      <option value="">Tháng</option>
-                      {[...Array(12)].map((_, mIdx) => (
-                        <option key={mIdx + 1} value={String(mIdx + 1)}>
-                          Tháng {mIdx + 1}
-                        </option>
-                      ))}
-                    </select>
+                      {/* Month Select */}
+                      <select
+                        value={p.dobMonth || ''}
+                        onChange={(e) => handleMonthChange(p.id, e.target.value, p.dobYear, p.dobDay)}
+                        className="px-1 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-[11px] sm:text-xs font-mono"
+                      >
+                        <option value="">Tháng</option>
+                        {[...Array(12)].map((_, mIdx) => (
+                          <option key={mIdx + 1} value={String(mIdx + 1)}>
+                            T.{mIdx + 1}
+                          </option>
+                        ))}
+                      </select>
 
-                    {/* Year Select */}
-                    <select
-                      value={p.dobYear || ''}
-                      onChange={(e) => handleYearChange(p.id, e.target.value, p.dobMonth, p.dobDay)}
-                      className="px-2 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-xs font-mono"
-                    >
-                      <option value="">Năm</option>
-                      {YEARS.map((yr) => (
-                        <option key={yr} value={yr}>
-                          {yr}
-                        </option>
-                      ))}
-                    </select>
+                      {/* Year Select */}
+                      <select
+                        value={p.dobYear || ''}
+                        onChange={(e) => handleYearChange(p.id, e.target.value, p.dobMonth, p.dobDay)}
+                        className="px-1 py-2 rounded-md bg-[var(--bg-card)] border-1.5 border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:shadow-[2px_2px_0px_var(--border-main)] text-[11px] sm:text-xs font-mono"
+                      >
+                        <option value="">Năm</option>
+                        {YEARS.map((yr) => (
+                          <option key={yr} value={yr}>
+                            {yr}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
                     {/* Role */}
                     <input

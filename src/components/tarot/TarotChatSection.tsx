@@ -56,9 +56,9 @@ export default function TarotChatSection() {
               </span>
 
               <div
-                className={`p-4 rounded-xl text-xs md:text-sm leading-relaxed max-w-[85%] border-2 border-[var(--border-main)] ${
+                className={`p-3.5 sm:p-4 rounded-xl text-xs md:text-sm leading-relaxed max-w-[92%] sm:max-w-[85%] border-2 border-[var(--border-main)] ${
                   msg.role === 'user'
-                    ? 'bg-[var(--accent)] text-white shadow-[3px_3px_0px_var(--border-main)] font-mono'
+                    ? 'bg-[var(--accent)] text-[#121110] shadow-[3px_3px_0px_var(--border-main)] font-mono font-medium'
                     : 'bg-[var(--bg-card)] text-[var(--text-main)] shadow-[3px_3px_0px_var(--border-main)] font-serif'
                 }`}
               >
