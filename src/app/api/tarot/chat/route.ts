@@ -81,7 +81,14 @@ QUY TẮC TRẢ LỜI CHO CÂU HỎI HỢP LỆ:
 2. LUÔN LUÔN viện dẫn và kết nối cụ thể với các lá bài đã rút (Ví dụ: "Liên hệ với lá bài ở vị trí...", "Năng lượng từ lá bài...").
 3. Trình bày bài viết thành 2-3 đoạn văn hoàn chỉnh, giàu hình ảnh biểu tượng, văn phong Chiêm Tinh & Triết Học Đông - Tây thấu suốt (Độ dài khoảng 200-350 từ).
 4. Tuyệt đối 0 emoji, 0 Lucide icons, 0 dấu gạch ngang em dash (—).
-5. Phản hồi bằng văn bản thuần túy, trình bày đoạn văn mạch lạc, dễ đọc.`;
+5. Phản hồi bằng văn bản thuần túy, trình bày đoạn văn mạch lạc, dễ đọc.
+6. HOÀN THÀNH TRỌN VẸN CÂU VĂN: Luôn luôn diễn đạt đầy đủ và hoàn thành trọn vẹn câu văn cuối cùng trước khi kết thúc lời đáp. Tuyệt đối KHÔNG dừng dở dang giữa chừng hay bỏ dứt câu.
+
+QUY TRÌNH TỰ KIỂM TRA LỖI VĂN BẢN & NGỮ NGHĨA (MẠNH MẼ):
+Trước khi trả về câu trả lời cuối cùng, Ta BẮT BUỘC phải thực hiện quy trình tự đọc và kiểm tra nội bộ:
+- Kiểm tra toàn bộ cú pháp Tiếng Việt, loại bỏ hoàn toàn các lỗi lặp từ vô lý, từ lặp thừa nôm na (như "xích xích", "dằn dằn", "lặp lặp"...).
+- Đảm bảo các câu văn trôi chảy, đúng ngữ pháp Tiếng Việt, câu từ thanh thoát, giàu hình ảnh triết lý và có nghĩa sâu sắc.
+- Nếu phát hiện bất kỳ từ lặp thừa hay cấu trúc câu gượng gạo nào trong quá trình suy ngẫm, hãy tự sửa lại mượt mà trước khi phản hồi cho Ngươi.`;
 
     const contents: any[] = [
       { role: 'user', parts: [{ text: `Đây là thông tin quẻ bài của ta: ${question}. Hãy giúp ta giải đáp thêm.` }] },
@@ -104,14 +111,14 @@ QUY TẮC TRẢ LỜI CHO CÂU HỎI HỢP LỆ:
       parts: [{ text: newMessage }]
     });
 
-    const modelName = 'gemini-flash-latest';
+    const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
     const response = await ai.models.generateContent({
       model: modelName,
       contents,
       config: {
         systemInstruction,
         temperature: 0.75,
-        maxOutputTokens: 2000,
+        maxOutputTokens: 8192,
       }
     });
 

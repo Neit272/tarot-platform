@@ -269,9 +269,13 @@ Không thêm bất kỳ văn bản nào ngoài JSON.
 
 ---
 
-# KIỂM TRA CHẤT LƯỢNG
+# KIỂM TRA CHẤT LƯỢNG VĂN BẢN & NGỮ NGHĨA
 
-Trước khi trả kết quả, hãy tự kiểm tra:
+Trước khi trả kết quả JSON, hãy tự kiểm tra và chỉnh sửa nội bộ:
+
+✓ Tự đọc lại toàn bộ văn bản: Loại bỏ tuyệt đối các lỗi lặp từ vô lý, lặp tiếng thừa nôm na (như "xích xích", "dằn dằn", "vừa vừa", "lặp lặp"...).
+
+✓ Ngữ pháp Tiếng Việt chuẩn mực, câu từ trôi chảy, mạch lạc, tự nhiên và giàu tính triết lý.
 
 ✓ overview phản ánh toàn bộ trải bài.
 
@@ -289,7 +293,7 @@ Trước khi trả kết quả, hãy tự kiểm tra:
 
 ✓ JSON hợp lệ.
 
-Nếu phát hiện vấn đề, hãy tự chỉnh sửa trước khi trả kết quả.
+Nếu phát hiện bất kỳ lỗi từ lặp vô lý hay ngữ nghĩa gượng gạo nào trong quá trình suy luận, hãy tự sửa lại mượt mà trước khi xuất kết quả JSON.
 
 ---
 
@@ -359,6 +363,7 @@ KHÔNG được mô tả hoặc giải thích quy trình trong JSON đầu ra.`;
           contents: [{ parts: [{ text: systemPrompt }] }],
           generationConfig: {
             temperature: 0.75,
+            maxOutputTokens: 8192,
             responseMimeType: 'application/json',
           },
         }),
