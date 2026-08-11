@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTarotStore } from '@/lib/store/useTarotStore';
+import CrystalOrb3D from '@/components/canvas/CrystalOrb3D';
 
 export default function TarotChatSection() {
   const { chatMessages, isChatLoading, chatError, sendChatMessage } = useTarotStore();
@@ -24,11 +25,14 @@ export default function TarotChatSection() {
 
   return (
     <section className="w-full pt-8 border-t-2 border-[var(--border-main)] mt-10 space-y-6">
-      {/* Header */}
-      <div className="text-center space-y-2.5">
+      {/* Header with 3D Crystal Orb Avatar */}
+      <div className="text-center flex flex-col items-center space-y-3">
         <div className="inline-flex items-center px-3.5 py-1 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider shadow-[2.5px_2.5px_0px_var(--border-main)]">
           <span>03 // HỘI THOẠI NỐI TIẾP</span>
         </div>
+
+        {/* 3D Magic Nebula Crystal Orb */}
+        <CrystalOrb3D isThinking={isChatLoading} size={150} className="-my-2" />
 
         <h3 className="font-serif text-2xl md:text-4xl font-bold text-[var(--text-main)] tracking-wide">
           Trò Chuyện Cùng Tinh Vân Tiên Sinh

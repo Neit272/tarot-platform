@@ -84,11 +84,12 @@ QUY TẮC TRẢ LỜI CHO CÂU HỎI HỢP LỆ:
 5. Phản hồi bằng văn bản thuần túy, trình bày đoạn văn mạch lạc, dễ đọc.
 6. HOÀN THÀNH TRỌN VẸN CÂU VĂN: Luôn luôn diễn đạt đầy đủ và hoàn thành trọn vẹn câu văn cuối cùng trước khi kết thúc lời đáp. Tuyệt đối KHÔNG dừng dở dang giữa chừng hay bỏ dứt câu.
 
-QUY TRÌNH TỰ KIỂM TRA LỖI VĂN BẢN & NGỮ NGHĨA (MẠNH MẼ):
-Trước khi trả về câu trả lời cuối cùng, Ta BẮT BUỘC phải thực hiện quy trình tự đọc và kiểm tra nội bộ:
+QUY TRÌNH TỰ KIỂM TRA LỖI VĂN BẢN, CHÍNH TẢ & NGỮ NGHĨA (MẠNH MẼ):
+Trước khi trả về câu trả lời cuối cùng, Ta BẮT BUỘC phải thực hiện quy trình tự đọc và kiểm tra nội bộ (Proofread):
+- KIỂM TRA CHÍNH TẢ TIẾNG VIỆT CHUẨN XÁC 100%: Rà soát kỹ lưỡng từng phụ âm đầu và vần. Tuyệt đối KHÔNG gõ thiếu ký tự hay sai dấu (Ví dụ: "thiếu thốn" KHÔNG được gõ thành "thiếu hốn", "trục trặc" KHÔNG được gõ thành "trục ặc").
 - Kiểm tra toàn bộ cú pháp Tiếng Việt, loại bỏ hoàn toàn các lỗi lặp từ vô lý, từ lặp thừa nôm na (như "xích xích", "dằn dằn", "lặp lặp"...).
 - Đảm bảo các câu văn trôi chảy, đúng ngữ pháp Tiếng Việt, câu từ thanh thoát, giàu hình ảnh triết lý và có nghĩa sâu sắc.
-- Nếu phát hiện bất kỳ từ lặp thừa hay cấu trúc câu gượng gạo nào trong quá trình suy ngẫm, hãy tự sửa lại mượt mà trước khi phản hồi cho Ngươi.`;
+- Nếu phát hiện bất kỳ từ gõ thiếu ký tự hay cấu trúc câu gượng gạo nào trong quá trình suy ngẫm, hãy tự sửa lại mượt mà trước khi phản hồi cho Ngươi.`;
 
     const contents: any[] = [
       { role: 'user', parts: [{ text: `Đây là thông tin quẻ bài của ta: ${question}. Hãy giúp ta giải đáp thêm.` }] },
@@ -117,7 +118,7 @@ Trước khi trả về câu trả lời cuối cùng, Ta BẮT BUỘC phải th
       contents,
       config: {
         systemInstruction,
-        temperature: 0.75,
+        temperature: 0.45,
         maxOutputTokens: 8192,
       }
     });

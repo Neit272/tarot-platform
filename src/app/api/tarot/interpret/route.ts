@@ -269,9 +269,11 @@ Không thêm bất kỳ văn bản nào ngoài JSON.
 
 ---
 
-# KIỂM TRA CHẤT LƯỢNG VĂN BẢN & NGỮ NGHĨA
+# KIỂM TRA CHẤT LƯỢNG VĂN BẢN, CHÍNH TẢ & NGỮ NGHĨA
 
-Trước khi trả kết quả JSON, hãy tự kiểm tra và chỉnh sửa nội bộ:
+Trước khi trả kết quả JSON, hãy tự kiểm tra và chỉnh sửa nội bộ (Proofread):
+
+✓ CHÍNH TẢ TIẾNG VIỆT CHUẨN XÁC 100%: Kiểm tra cẩn thận từng từ ghép và từ láy. Tuyệt đối KHÔNG gõ thiếu ký tự hay sai dấu (Ví dụ: "thiếu thốn" KHÔNG được viết thành "thiếu hốn", "thấu suốt" KHÔNG được viết thành "thấu suốt", "trục trặc" KHÔNG được viết thành "trục ặc").
 
 ✓ Tự đọc lại toàn bộ văn bản: Loại bỏ tuyệt đối các lỗi lặp từ vô lý, lặp tiếng thừa nôm na (như "xích xích", "dằn dằn", "vừa vừa", "lặp lặp"...).
 
@@ -293,7 +295,7 @@ Trước khi trả kết quả JSON, hãy tự kiểm tra và chỉnh sửa nộ
 
 ✓ JSON hợp lệ.
 
-Nếu phát hiện bất kỳ lỗi từ lặp vô lý hay ngữ nghĩa gượng gạo nào trong quá trình suy luận, hãy tự sửa lại mượt mà trước khi xuất kết quả JSON.
+Nếu phát hiện bất kỳ lỗi chính tả thiếu ký tự, lỗi từ lặp vô lý hay ngữ nghĩa gượng gạo nào trong quá trình suy luận, hãy tự sửa lại mượt mà trước khi xuất kết quả JSON.
 
 ---
 
@@ -362,7 +364,7 @@ KHÔNG được mô tả hoặc giải thích quy trình trong JSON đầu ra.`;
         body: JSON.stringify({
           contents: [{ parts: [{ text: systemPrompt }] }],
           generationConfig: {
-            temperature: 0.75,
+            temperature: 0.45,
             maxOutputTokens: 8192,
             responseMimeType: 'application/json',
           },
