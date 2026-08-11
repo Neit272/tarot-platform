@@ -95,20 +95,20 @@ export default function TarotDeck() {
     if (!containerRef.current || isShuffling || isAllChosen) return;
     const clientX = e.clientX;
 
-    if (isDraggingRef.current) {
-      const deltaX = clientX - dragStartXRef.current;
-      dragDistanceRef.current = Math.abs(deltaX);
-
-      // Nhạy cảm tương ứng kích thước màn hình
-      const sensitivity = containerWidth < 640 ? 0.055 : 0.035;
-      const newOffset = startScrollOffsetRef.current - deltaX * sensitivity;
-      const clampedOffset = Math.max(0, Math.min(totalCardsCount - 1, newOffset));
-      setScrollOffset(clampedOffset);
-    }
-
     if (animFrameRef.current !== null) return;
 
     animFrameRef.current = requestAnimationFrame(() => {
+      if (isDraggingRef.current) {
+        const deltaX = clientX - dragStartXRef.current;
+        dragDistanceRef.current = Math.abs(deltaX);
+
+        // Nhạy cảm tương ứng kích thước màn hình
+        const sensitivity = containerWidth < 640 ? 0.055 : 0.035;
+        const newOffset = startScrollOffsetRef.current - deltaX * sensitivity;
+        const clampedOffset = Math.max(0, Math.min(totalCardsCount - 1, newOffset));
+        setScrollOffset(clampedOffset);
+      }
+
       if (containerRef.current) {
         const rect = containerRef.current.getBoundingClientRect();
         setPointerX(clientX - rect.left);
@@ -150,8 +150,42 @@ export default function TarotDeck() {
 
   const totalCards = shuffledDeck.length;
   const isMobile = containerWidth < 640;
-  const slotCardWidth = isMobile ? 135 : 185;
-  const slotCardHeight = isMobile ? 225 : 305;
+  const isTablet = containerWidth >= 640 && containerWidth < 1024;
+
+  // Sizing slot bài linh hoạt theo quẻ bài & kích thước màn hình (Đã phóng to tỉ lệ)
+  let slotCardWidth = 185;
+  let slotCardHeight = 305;
+
+  if (spreadType === 'celtic') {
+    if (isMobile) {
+      slotCardWidth = 125;
+      slotCardHeight = 205;
+    } else if (isTablet) {
+      slotCardWidth = 145;
+      slotCardHeight = 240;
+    } else {
+      slotCardWidth = 170;
+      slotCardHeight = 280;
+    }
+  } else if (spreadType === 'three') {
+    if (isMobile) {
+      slotCardWidth = 195;
+      slotCardHeight = 320;
+    } else {
+      slotCardWidth = 185;
+      slotCardHeight = 305;
+    }
+  } else {
+    // Single card
+    if (isMobile) {
+      slotCardWidth = 215;
+      slotCardHeight = 355;
+    } else {
+      slotCardWidth = 210;
+      slotCardHeight = 345;
+    }
+  }
+
   const fanCardWidth = isMobile ? 95 : 135;
   const fanCardHeight = isMobile ? 155 : 220;
   const deckContainerHeight = isMobile ? 340 : 480;
@@ -209,10 +243,12 @@ export default function TarotDeck() {
 
               {allFlipped && (
                 <motion.button
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={fetchAIInterpretation}
-                  className="px-5 py-3 rounded-lg bg-[var(--accent)] text-[#121110] font-sans font-bold border-2 border-[var(--border-main)] shadow-[3.5px_3.5px_0px_var(--border-main)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4.5px_4.5px_0px_var(--border-main)] active:translate-x-0.5 active:translate-y-0.5 transition-all text-xs tracking-wider uppercase cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[var(--accent)] text-[#121110] font-sans font-bold border-2 border-[var(--border-main)] shadow-[3px_3px_0px_var(--border-main)] hover:bg-[var(--accent-hover)] transition-all text-xs tracking-wider uppercase cursor-pointer"
                 >
                   <span>Xem thông điệp</span>
                 </motion.button>
@@ -222,16 +258,16 @@ export default function TarotDeck() {
         </div>
       </div>
 
-      {/* Target Slots Container with Tactile Micro-Pop Effect */}
+      {/* Target Slots Container */}
       <motion.div
-        animate={isAllChosen ? { scale: [1, 1.035, 1], y: [0, -5, 0] } : { scale: 1, y: 0 }}
+        animate={isAllChosen ? { scale: [1, 1.03, 1], y: [0, -4, 0] } : { scale: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.45 }}
-        className={`w-full grid gap-3 sm:gap-4 md:gap-8 justify-items-center transition-all duration-500 ${
+        className={`w-full grid justify-items-center transition-all duration-500 ${
           spreadType === 'single'
-            ? 'grid-cols-1 max-w-xs'
+            ? 'grid-cols-1 max-w-xs gap-y-5'
             : spreadType === 'three'
-            ? 'grid-cols-1 sm:grid-cols-3 max-w-3xl'
-            : 'grid-cols-2 md:grid-cols-5 max-w-5xl'
+            ? 'grid-cols-1 max-w-sm sm:grid-cols-3 sm:max-w-3xl gap-6 sm:gap-6'
+            : 'grid-cols-2 sm:grid-cols-5 max-w-5xl gap-x-3 sm:gap-x-5 gap-y-5 sm:gap-y-6'
         }`}
       >
         {spreadConfig.positions.map((pos, slotIdx) => {
@@ -240,21 +276,34 @@ export default function TarotDeck() {
           return (
             <div
               key={pos.id || pos.nameVi + slotIdx}
-              className="flex flex-col items-center w-full min-h-[240px] sm:min-h-[280px] md:min-h-[320px] justify-start"
+              className="flex flex-col items-center w-full justify-start"
             >
               {/* Position Badge */}
-              <span className="mb-2 text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider px-3 py-0.5 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)] whitespace-nowrap">
+              <span className="mb-2 text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] shadow-[1.5px_1.5px_0px_var(--border-main)] whitespace-nowrap text-center max-w-[130px] truncate">
                 {pos.nameVi}
               </span>
 
-              {/* Slot Frame */}
-              <div className="relative w-[135px] h-[225px] sm:w-[165px] sm:h-[275px] md:w-[185px] md:h-[305px] rounded-lg border-2 border-dashed border-[var(--border-main)] bg-[var(--bg-subtle)]/40 flex items-center justify-center transition-all">
+              {/* Dynamic Slot Frame Matching slotCardWidth & slotCardHeight 100% */}
+              <div
+                style={{ width: `${slotCardWidth}px`, height: `${slotCardHeight}px` }}
+                className={`relative rounded-xl flex items-center justify-center transition-all ${
+                  selectedSlot
+                    ? 'border-0 bg-transparent shadow-none'
+                    : 'border-2 border-dashed border-[var(--border-main)] bg-[var(--bg-subtle)]/50 hover:border-[var(--accent)] hover:bg-[var(--accent-subtle)]/30 shadow-[2px_2px_0px_var(--border-main)]'
+                }`}
+              >
+                {!selectedSlot && (
+                  <span className="text-[11px] font-sans font-bold text-[var(--text-subtle)] select-none opacity-60">
+                    #{slotIdx + 1}
+                  </span>
+                )}
+
                 {selectedSlot && (
                   <motion.div
-                    layoutId={`card-slot-${selectedSlot.card.id}`}
-                    initial={{ scale: 0.8, opacity: 0, y: 30 }}
+                    key={selectedSlot.card.id}
+                    initial={{ scale: 0.7, opacity: 0, y: 20 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
-                    transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 24 }}
                     className="absolute inset-0 flex items-center justify-center"
                   >
                     <Card3D
@@ -276,7 +325,7 @@ export default function TarotDeck() {
                 <motion.p
                   initial={{ opacity: 0, y: 2 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-xs md:text-sm font-serif font-bold text-[var(--text-main)] mt-2 text-center max-w-[150px] leading-tight"
+                  className="text-xs md:text-sm font-serif font-bold text-[var(--text-main)] mt-2 text-center max-w-[140px] leading-tight"
                 >
                   {selectedSlot.card.nameVi} {selectedSlot.isReversed ? '(Ngược)' : ''}
                 </motion.p>

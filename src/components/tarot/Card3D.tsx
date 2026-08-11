@@ -51,12 +51,12 @@ export default function Card3D({
     setRotateY(0);
   };
 
-  // Tối ưu hóa hiệu năng cao cho 78 lá bài úp mặt trong bộ bài xòe quạt
+  // Ultra high performance mode for 78 face-down cards in the deck fan
   if (disabled && !isFlipped) {
     return (
       <div className={`flex flex-col items-center select-none ${className}`}>
         <div
-          className={`relative rounded-[6px] border-2 border-[var(--border-main)] bg-[#141312] overflow-hidden transform-gpu ${
+          className={`relative rounded-[8px] border-2 border-[var(--border-main)] bg-[#121110] overflow-hidden transform-gpu ${
             noShadow ? 'shadow-none' : 'shadow-[3px_3px_0px_var(--border-main)]'
           }`}
           style={{ width, height }}
@@ -65,8 +65,8 @@ export default function Card3D({
             src="/card-back.jpg"
             alt="Tarot Card Back"
             fill
-            sizes="115px"
-            className="object-cover rounded-[5px]"
+            sizes="120px"
+            className="object-cover rounded-[6px]"
             priority={false}
           />
         </div>
@@ -85,7 +85,7 @@ export default function Card3D({
 
       {/* 3D Card Perspective Wrapper */}
       <motion.div
-        className="perspective-1000 cursor-pointer relative transform-gpu"
+        className={`perspective-1000 relative transform-gpu ${disabled ? 'cursor-default' : 'cursor-pointer'}`}
         style={{ width, height }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -112,7 +112,7 @@ export default function Card3D({
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
-              transform: 'rotateY(0deg)',
+              transform: 'rotateY(0deg) translateZ(1px)',
             }}
           >
             <div className="relative w-full h-full rounded-[5px] overflow-hidden">
@@ -133,7 +133,7 @@ export default function Card3D({
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
-              transform: 'rotateY(180deg)',
+              transform: 'rotateY(180deg) translateZ(1px)',
             }}
           >
             {card && card.imageUrl && !imgError ? (

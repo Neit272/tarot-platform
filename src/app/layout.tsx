@@ -3,6 +3,7 @@
 import { Playfair_Display, Be_Vietnam_Pro, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { useTarotStore } from '@/lib/store/useTarotStore';
+import CosmicBackground from '@/components/canvas/CosmicBackground';
 
 const playfair = Playfair_Display({
   subsets: ['latin', 'vietnamese'],
@@ -46,6 +47,7 @@ export default function RootLayout({
         suppressHydrationWarning 
         className="relative bg-[var(--bg-main)] text-[var(--text-main)] min-h-screen flex flex-col font-sans antialiased selection:bg-neutral-500/20"
       >
+        <CosmicBackground />
         <div className="relative z-10 flex-1 flex flex-col min-h-screen">
           {children}
         </div>
