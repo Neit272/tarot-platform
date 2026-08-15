@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTarotStore } from '@/lib/store/useTarotStore';
 import TarotChatSection from './TarotChatSection';
+import ThinkingOrbWrapper from '@/components/canvas/ThinkingOrbWrapper';
 
 // Helper chống rơi từ đơn lẻ (Orphan words) ở cuối câu bằng cách gắn Non-Breaking Space (\u00A0) cho 4 từ cuối
 function preventOrphans(text: string): string {
@@ -39,17 +40,10 @@ export default function AIInterpretationView() {
         ref={containerRef}
         className="w-full max-w-2xl mx-auto flex flex-col items-center justify-center p-8 text-center space-y-4 pt-12 border-t border-[var(--border-main)] mt-8 scroll-mt-6"
       >
-        {/* Subtle Pulsing Ring */}
-        <div className="relative w-14 h-14 flex items-center justify-center">
-          <motion.div
-            animate={{ scale: [1, 1.25, 1], opacity: [0.3, 0.8, 0.3] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute inset-0 rounded-full border border-[var(--accent)]"
-          />
-          <div className="w-2.5 h-2.5 rounded-full bg-[var(--accent)]" />
-        </div>
+        {/* Animated Connecting Thinking Orb (3x Speed) */}
+        <ThinkingOrbWrapper isConnecting={true} scale={1.4} />
 
-        <div className="space-y-1.5 pt-1">
+        <div className="space-y-1.5 pt-2">
           <h4 className="font-serif text-lg md:text-xl font-normal text-[var(--text-main)] tracking-wide">
             Khai mở các tầng ý nghĩa...
           </h4>

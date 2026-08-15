@@ -352,34 +352,55 @@ Quy trình này chỉ phục vụ cho việc suy luận nội bộ.
 
 KHÔNG được mô tả hoặc giải thích quy trình trong JSON đầu ra.`;
 
-    const modelName = process.env.GEMINI_MODEL || 'gemini-flash-latest';
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'X-goog-api-key': apiKey
-        },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: systemPrompt }] }],
-          generationConfig: {
-            temperature: 0.45,
-            maxOutputTokens: 8192,
-            responseMimeType: 'application/json',
-          },
-        }),
+    // Multi-Model Fallback Cascade với các models đã được kiểm chứng hoạt động tốt với API Key
+    const candidateModels = [
+      process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+      'gemini-3.6-flash',
+      'gemini-3.1-flash-lite',
+      'gemini-flash-lite-latest',
+      'gemini-3-flash-preview'
+    ];
+
+    let rawText: string | null = null;
+
+    for (const modelName of candidateModels) {
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
+          {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'X-goog-api-key': apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: systemPrompt }] }],
+              generationConfig: {
+                temperature: 0.45,
+                maxOutputTokens: 8192,
+                responseMimeType: 'application/json',
+              },
+            }),
+          }
+        );
+
+        if (response.ok) {
+          const data = await response.json();
+          const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            rawText = text;
+            break; // Thành công, thoát vòng lặp!
+          }
+        } else {
+          const errText = await response.text();
+          console.warn(`Model ${modelName} status ${response.status} (attempting fallback):`, errText);
+        }
+      } catch (err) {
+        console.warn(`Fetch error for ${modelName}:`, err);
       }
-    );
-
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error('Gemini API Error:', response.status, errText);
-      return NextResponse.json(generateEditorialFallback(question, topic, selectedCards));
+      // Chờ 750ms trước khi gọi model dự phòng tiếp theo
+      await new Promise((res) => setTimeout(res, 750));
     }
-
-    const data = await response.json();
-    let rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!rawText) {
       return NextResponse.json(generateEditorialFallback(question, topic, selectedCards));

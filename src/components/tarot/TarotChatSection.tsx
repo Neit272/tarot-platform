@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTarotStore } from '@/lib/store/useTarotStore';
-import CrystalOrb3D from '@/components/canvas/CrystalOrb3D';
+import ThinkingOrbWrapper from '@/components/canvas/ThinkingOrbWrapper';
 
 export default function TarotChatSection() {
   const { chatMessages, isChatLoading, chatError, sendChatMessage } = useTarotStore();
@@ -25,14 +25,14 @@ export default function TarotChatSection() {
 
   return (
     <section className="w-full pt-8 border-t-2 border-[var(--border-main)] mt-10 space-y-6">
-      {/* Header with 3D Crystal Orb Avatar */}
+      {/* Header with Thinking Orb Avatar */}
       <div className="text-center flex flex-col items-center space-y-3">
         <div className="inline-flex items-center px-3.5 py-1 rounded bg-[var(--accent)] text-[#121110] border-1.5 border-[var(--border-main)] text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider shadow-[2.5px_2.5px_0px_var(--border-main)]">
           <span>03 // HỘI THOẠI NỐI TIẾP</span>
         </div>
 
-        {/* 3D Magic Nebula Crystal Orb */}
-        <CrystalOrb3D isThinking={isChatLoading} size={150} className="-my-2" />
+        {/* Animated Thinking Orb: 'working' when idle, 'connecting' at 3x speed when Tiên Sinh is answering */}
+        <ThinkingOrbWrapper isConnecting={isChatLoading} scale={1.45} className="my-1" />
 
         <h3 className="font-serif text-2xl md:text-4xl font-bold text-[var(--text-main)] tracking-wide">
           Trò Chuyện Cùng Tinh Vân Tiên Sinh
@@ -71,7 +71,7 @@ export default function TarotChatSection() {
             </motion.div>
           ))}
 
-          {/* Loading Indicator for AI typing */}
+          {/* Loading Indicator for AI typing with mini connecting orb */}
           {isChatLoading && (
             <motion.div
               initial={{ opacity: 0, y: 8 }}
@@ -81,8 +81,8 @@ export default function TarotChatSection() {
               <span className="text-[10px] font-sans uppercase tracking-wider text-[var(--text-main)] mb-1 px-1 font-bold">
                 Tinh Vân Tiên Sinh
               </span>
-              <div className="p-4 rounded-xl bg-[var(--bg-card)] border-2 border-[var(--border-main)] shadow-[3px_3px_0px_var(--border-main)] flex items-center gap-2.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] animate-ping" />
+              <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-card)] border-2 border-[var(--border-main)] shadow-[3px_3px_0px_var(--border-main)] flex items-center gap-3">
+                <ThinkingOrbWrapper isConnecting={true} size={20} scale={1.2} showGlow={false} />
                 <span className="text-xs font-serif italic text-[var(--text-muted)] font-medium">
                   Tinh Vân Tiên Sinh đang suy ngẫm cùng các vì sao...
                 </span>

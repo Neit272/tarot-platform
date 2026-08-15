@@ -112,18 +112,44 @@ Trước khi trả về câu trả lời cuối cùng, Ta BẮT BUỘC phải th
       parts: [{ text: newMessage }]
     });
 
-    const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-    const response = await ai.models.generateContent({
-      model: modelName,
-      contents,
-      config: {
-        systemInstruction,
-        temperature: 0.45,
-        maxOutputTokens: 8192,
-      }
-    });
+    // Multi-Model Fallback Cascade với các models đã được kiểm chứng hoạt động tốt với API Key
+    const candidateModels = [
+      process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+      'gemini-3.6-flash',
+      'gemini-3.1-flash-lite',
+      'gemini-flash-lite-latest',
+      'gemini-3-flash-preview'
+    ];
 
-    const replyText = response.text?.trim() || 'Tinh Vân Tiên Sinh chưa thể nhận diện được thông điệp lúc này. Ngươi hãy thử nhắn lại cho ta nhé.';
+    let replyText: string | null = null;
+    let lastError: any = null;
+
+    for (const modelName of candidateModels) {
+      try {
+        const response = await ai.models.generateContent({
+          model: modelName,
+          contents,
+          config: {
+            systemInstruction,
+            temperature: 0.45,
+            maxOutputTokens: 8192,
+          }
+        });
+
+        if (response && response.text) {
+          replyText = response.text.trim();
+          break;
+        }
+      } catch (err: any) {
+        console.warn(`Chat model ${modelName} failed with error (trying next candidate):`, err?.message || err);
+        lastError = err;
+        await new Promise((res) => setTimeout(res, 750));
+      }
+    }
+
+    if (!replyText) {
+      replyText = 'Tín hiệu năng lượng vũ trụ đang tạm thời quá tải trong giây khắc. Ngươi hãy bấm gửi lại tin nhắn cho Tinh Vân Tiên Sinh nhé!';
+    }
 
     return NextResponse.json({ reply: replyText });
   } catch (err: any) {
