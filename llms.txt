@@ -1,11 +1,11 @@
 # Tarot Platform (Tinh Vân Tarot) Navigation Map
 
-> A high-end, mystical AI-powered Tarot Reading Single Page Application built with Next.js 16, React 19, Tailwind CSS v4, Framer Motion, and Google GenAI / OpenAI LLM APIs.
+> A high-end, mystical AI-powered Tarot Reading Single Page Application built with Next.js 16, React 19, Tailwind CSS v4, Framer Motion, Three.js, and Google GenAI LLM APIs.
 
 ## Architecture & File Navigation
 
 ### Root Configurations
-- [package.json](file:///home/tieens/Github/tarot-platform/package.json): Dependencies (Next 16, React 19, Framer Motion, Zustand, Google GenAI, OpenAI, Tailwind v4).
+- [package.json](file:///home/tieens/Github/tarot-platform/package.json): Dependencies (Next 16, React 19, Framer Motion, Three.js, Zustand, Google GenAI, Tailwind v4, Vitest).
 - [tsconfig.json](file:///home/tieens/Github/tarot-platform/tsconfig.json): TypeScript paths and compiler configuration.
 - [next.config.ts](file:///home/tieens/Github/tarot-platform/next.config.ts): Next.js framework configuration.
 - [PRODUCT.md](file:///home/tieens/Github/tarot-platform/PRODUCT.md): System architecture, design principles, and business logic document.
