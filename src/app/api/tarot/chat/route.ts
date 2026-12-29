@@ -1,24 +1,42 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
+import { validateChatPayload } from '@/lib/ai/validation';
+import { createSlidingWindowLimiter, extractClientIp } from '@/lib/ai/rate-limit';
 
-const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY || '';
+const chatLimiter = createSlidingWindowLimiter({ windowMs: 60_000, maxRequests: 20 });
 
 export async function POST(req: NextRequest) {
+  const limit = chatLimiter.check(extractClientIp(req));
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again shortly.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+    );
+  }
+
+  let rawBody: unknown;
   try {
+    rawBody = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+  }
+
+  const validated = validateChatPayload(rawBody);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
+  }
+
+  try {
+    const apiKey = process.env.GEMINI_API_KEY || '';
     const {
       question,
       topic,
-      spreadType,
       participants,
       selectedCards,
       interpretation,
       messages,
       newMessage
-    } = await req.json();
-
-    if (!newMessage || typeof newMessage !== 'string') {
-      return NextResponse.json({ error: 'Nội dung lời nhắn của ngươi chưa hợp lệ.' }, { status: 400 });
-    }
+    } = validated.data;
 
     if (!apiKey) {
       return NextResponse.json({ error: 'Hệ thống chưa kết nối phím ấn vũ trụ (GEMINI_API_KEY).' }, { status: 500 });

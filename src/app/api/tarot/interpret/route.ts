@@ -1,8 +1,32 @@
 import { NextResponse } from 'next/server';
+import { validateInterpretPayload } from '@/lib/ai/validation';
+import { createSlidingWindowLimiter, extractClientIp } from '@/lib/ai/rate-limit';
+
+const interpretLimiter = createSlidingWindowLimiter({ windowMs: 60_000, maxRequests: 20 });
 
 export async function POST(req: Request) {
+  const limit = interpretLimiter.check(extractClientIp(req));
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again shortly.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+    );
+  }
+
+  let rawBody: unknown;
   try {
-    const { question, topic, spreadType, participants, selectedCards } = await req.json();
+    rawBody = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+  }
+
+  const validated = validateInterpretPayload(rawBody);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
+  }
+
+  try {
+    const { question, topic, spreadType, participants, selectedCards } = validated.data;
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
